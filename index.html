@@ -3,819 +3,955 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0a" id="metaThemeColor" />
-  <title>Mon Espace Budget</title>
+  <meta name="theme-color" content="#107C41" id="metaThemeColor" />
+  <title>Mon Budget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #0a0a0a;
-      --surface: #151515;
-      --text: #f0f0f0;
-      --text-secondary: #b0b0b0;
-      --border: #f0f0f0;
-      --border-light: #444;
-      --shadow: 5px 5px 0px #f0f0f0;
-      --shadow-sm: 3px 3px 0px #f0f0f0;
-      --accent: #f0f0f0;
-      --font-heading: 'Arial Black', 'Impact', 'Helvetica Neue', sans-serif;
-      --font-mono: 'Courier New', 'Consolas', 'Monaco', monospace;
-      --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      --border-width: 3px;
-      --transition: 0.1s ease;
-      --card-bg: #1a1a1a;
-      --color-revenu: #2e7d32;
-      --color-depense: #fbc02d;
-      --color-dette: #c62828;
-      --color-libre: #1976d2;
-      --color-cagnotte: #8e24aa;
-      --card-solde-bg: #1c1c1c;
-      --card-revenu-bg: #162616;
-      --card-depense-bg: #262216;
-      --card-dette-bg: #261616;
-      --card-libre-bg: #141e2b;
-      --card-cagnotte-bg: #221626;
-    }
-    [data-theme="light"] {
-      --bg: #f5f5f0;
+      --bg: #f6faf6;
       --surface: #ffffff;
-      --text: #0a0a0a;
-      --text-secondary: #444;
-      --border: #0a0a0a;
-      --border-light: #ccc;
-      --shadow: 5px 5px 0px #0a0a0a;
-      --shadow-sm: 3px 3px 0px #0a0a0a;
-      --accent: #0a0a0a;
-      --card-bg: #ffffff;
-      --card-solde-bg: #f9f9f9;
-      --card-revenu-bg: #e8f5e9;
-      --card-depense-bg: #fff8e1;
-      --card-dette-bg: #ffebee;
-      --card-libre-bg: #e3f2fd;
-      --card-cagnotte-bg: #f3e5f5;
-      --color-revenu: #2e7d32;
-      --color-depense: #f9a825;
-      --color-dette: #c62828;
-      --color-libre: #1565c0;
-      --color-cagnotte: #7b1fa2;
+      --surface-soft: #f2f8f4;
+      --text: #1a2e23;
+      --text-soft: #4d6259;
+      --text-muted: #7d9089;
+      --border: #e3ebe6;
+      --border-strong: #d1dcd5;
+      --primary: #107C41;
+      --primary-hover: #0e6b38;
+      --primary-soft: #e8f5ee;
+      --primary-soft-hover: #d6ede0;
+      --primary-text: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(16,124,65,0.04), 0 2px 8px rgba(16,124,65,0.05);
+      --shadow-md: 0 4px 20px rgba(16,124,65,0.08);
+      --shadow-lg: 0 12px 32px rgba(16,124,65,0.10);
+      --radius-sm: 10px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --success: #059669;
+      --success-soft: #d1fae5;
+
+      --cat-salaire: #2563eb; --cat-salaire-bg: #dbeafe;
+      --cat-aide: #7c3aed; --cat-aide-bg: #ede9fe;
+      --cat-autre: #64748b; --cat-autre-bg: #f1f5f9;
+      --cat-loyer: #dc2626; --cat-loyer-bg: #fee2e2;
+      --cat-telephone: #0891b2; --cat-telephone-bg: #cffafe;
+      --cat-assurance: #d97706; --cat-assurance-bg: #fef3c7;
+      --cat-habillement: #db2777; --cat-habillement-bg: #fce7f3;
+      --cat-menage: #059669; --cat-menage-bg: #d1fae5;
+      --cat-nourriture: #65a30d; --cat-nourriture-bg: #ecfccb;
+      --cat-urgence: #ea580c; --cat-urgence-bg: #ffedd5;
+      --cat-epargne-lt: #4f46e5; --cat-epargne-lt-bg: #e0e7ff;
+      --cat-epargne-ct: #0d9488; --cat-epargne-ct-bg: #ccfbf1;
+      --cat-achats: #db2777; --cat-achats-bg: #fce7f3;
     }
+    [data-theme="dark"] {
+      --bg: #0d1410;
+      --surface: #172420;
+      --surface-soft: #1e2e29;
+      --text: #e8f0eb;
+      --text-soft: #b0c0b8;
+      --text-muted: #7d9089;
+      --border: #24352e;
+      --border-strong: #2f4239;
+      --primary: #4fcb87;
+      --primary-hover: #5dd693;
+      --primary-soft: #1a2e24;
+      --primary-soft-hover: #22382d;
+      --primary-text: #0d1410;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.15);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.35);
+      --danger-soft: #3a1a1a;
+      --warning-soft: #3a2c10;
+      --success-soft: #123a2a;
+
+      --cat-salaire: #60a5fa; --cat-salaire-bg: #1e3a5f;
+      --cat-aide: #a78bfa; --cat-aide-bg: #2f1f4d;
+      --cat-autre: #94a3b8; --cat-autre-bg: #2a333b;
+      --cat-loyer: #f87171; --cat-loyer-bg: #4a1a1a;
+      --cat-telephone: #22d3ee; --cat-telephone-bg: #0a3a44;
+      --cat-assurance: #fbbf24; --cat-assurance-bg: #3d2f0a;
+      --cat-habillement: #f472b6; --cat-habillement-bg: #3d1a2a;
+      --cat-menage: #34d399; --cat-menage-bg: #0a3d2a;
+      --cat-nourriture: #a3e635; --cat-nourriture-bg: #2a3a0a;
+      --cat-urgence: #fb923c; --cat-urgence-bg: #3d2010;
+      --cat-epargne-lt: #818cf8; --cat-epargne-lt-bg: #1a1f4a;
+      --cat-epargne-ct: #2dd4bf; --cat-epargne-ct-bg: #0a3a34;
+      --cat-achats: #f472b6; --cat-achats-bg: #3d1a2a;
+    }
+
     * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    html { font-size:15px; scroll-behavior:smooth; }
+    html { font-size: 15px; -webkit-text-size-adjust:100%; }
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
-      line-height:1.5;
-      min-height:100vh;
-      overflow-x:hidden;
-      touch-action:manipulation;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-feature-settings: "ss01";
+      overflow-x: hidden;
     }
-    .app-container { max-width:1160px; margin:0 auto; padding:1.5rem 1rem 3rem; display:none; }
-    .app-container--visible { display:block; }
-    .error-banner {
-      display:none; margin-bottom:1rem; padding:0.8rem 1rem;
-      background:#3a1212; color:#ffd6d6; border:3px solid #ff4444;
-      font-family:var(--font-mono); font-size:0.78rem;
-    }
-    .error-banner--visible { display:block; }
 
-    /* HEADER */
-    .header {
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-      gap:1rem; margin-bottom:1.5rem; padding:1.15rem 1.4rem;
-      background:var(--surface); border:var(--border-width) solid var(--border);
-      box-shadow:var(--shadow);
+    /* ===== LOGIN ===== */
+    .login-screen {
+      position: fixed; inset: 0;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; z-index: 1000;
     }
-    .header__left { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
-    .header__title-row { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; }
-    .header__title { font-family:var(--font-heading); font-size:1.45rem; letter-spacing:-0.5px; text-transform:uppercase; }
-    .mobile-tools-btn { display:none; }
-    .month-box {
-      display:inline-flex; align-items:center; gap:0.5rem;
-      font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase;
-      padding:0.25rem 0.6rem; border:2px solid var(--border); background:var(--bg);
+    .login-screen.hidden { display: none; }
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      max-width: 400px; width: 100%;
+      box-shadow: var(--shadow-lg);
     }
-    .month-box input {
-      background:transparent; border:none; color:var(--text);
-      font-family:var(--font-mono); font-size:0.85rem; font-weight:700; outline:none; cursor:pointer;
+    .login-logo {
+      width: 56px; height: 56px;
+      background: var(--primary-soft);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin-bottom: 20px;
     }
-    .header__actions { display:flex; gap:0.55rem; flex-wrap:wrap; align-items:center; }
+    .login-card h1 {
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;
+      color: var(--text);
+    }
+    .login-card > p {
+      color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px;
+    }
+    .login-card label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-soft); margin-bottom: 6px; margin-top: 16px;
+    }
+    .login-card input {
+      width: 100%; padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text); font-size: 1rem;
+      font-family: inherit; outline: none;
+      transition: border-color 0.15s;
+    }
+    .login-card input:focus { border-color: var(--primary); background: var(--surface); }
+    .login-card button {
+      width: 100%; margin-top: 24px; padding: 13px;
+      background: var(--primary); color: var(--primary-text);
+      border: none; border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .login-card button:hover { background: var(--primary-hover); }
+    .login-error {
+      margin-top: 12px; color: var(--danger);
+      font-size: 0.85rem; display: none; text-align: center;
+    }
+    .login-error.show { display: block; }
 
-    /* BOUTONS */
-    .btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:0.35rem;
-      font-family:var(--font-heading); font-size:0.75rem; text-transform:uppercase;
-      letter-spacing:0.5px; padding:0.52rem 0.95rem; cursor:pointer;
-      background:var(--surface); color:var(--text);
-      border:var(--border-width) solid var(--border);
-      box-shadow:var(--shadow-sm); transition:all var(--transition);
-      user-select:none; white-space:nowrap; position:relative; top:0; left:0;
-    }
-    .btn:hover { background:var(--text); color:var(--bg); border-color:var(--text); }
-    .btn:active { box-shadow:1px 1px 0px var(--border); top:2px; left:2px; }
-    .btn--sm { font-size:0.64rem; padding:0.3rem 0.62rem; box-shadow:2px 2px 0px var(--border); border-width:2px; }
-    .btn--danger { border-color:var(--text); }
-    .btn--danger:hover { background:#ff3333; color:#fff; border-color:#ff3333; }
-    .btn--ok { border-color:var(--color-revenu); color:var(--color-revenu); }
-    .btn--ok:hover { background:var(--color-revenu); color:#fff; border-color:var(--color-revenu); }
-    .btn--info { border-color:var(--color-libre); color:var(--color-libre); }
-    .btn--info:hover { background:var(--color-libre); color:#fff; border-color:var(--color-libre); }
-    .btn--primary { background:var(--text); color:var(--bg); font-weight:900; }
-    .btn--primary:hover { background:var(--bg); color:var(--text); border-color:var(--text); }
-    .theme-toggle {
-      display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; cursor:pointer;
-      font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase;
-      letter-spacing:1px; user-select:none; padding:0.42rem 0.75rem;
-      border:2px solid var(--border); background:var(--surface); color:var(--text);
-      transition:all var(--transition);
-    }
-    .theme-toggle:hover { background:var(--text); color:var(--bg); }
+    /* ===== APP LAYOUT ===== */
+    .app { display: none; min-height: 100vh; flex-direction: column; }
+    .app.visible { display: flex; }
 
-    /* DASHBOARD */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: 1000px; margin: 0 auto;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.05rem;
+    }
+    .brand-icon { font-size: 1.4rem; }
+    .header-actions {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .month-picker {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); cursor: pointer; outline: none;
+    }
+    .month-picker:focus { border-color: var(--primary); }
+    .icon-btn {
+      width: 38px; height: 38px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; color: var(--text);
+    }
+    .icon-btn:hover {
+      background: var(--primary-soft); border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .app-nav {
+      max-width: 1000px; margin: 0 auto;
+      padding: 0 20px 12px;
+      display: flex; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .app-nav::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer; white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-tab.active {
+      background: var(--primary); color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .main {
+      flex: 1;
+      max-width: 1000px; width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .tab-content { display: none; animation: fadeIn 0.25s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: 1.6rem; font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== DASHBOARD (Home) ===== */
     .dashboard {
-      display:grid; grid-template-columns:repeat(3, 1fr);
-      gap:1rem; margin-bottom:1.8rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px; margin-bottom: 28px;
     }
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      min-width: 0;
+    }
+    .dash-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .dash-label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.03em; margin-bottom: 8px;
+    }
+    .dash-value {
+      font-size: 1.45rem; font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      word-break: break-word;
+      line-height: 1.2;
+    }
+    .dash-solde { border-left: 4px solid var(--primary); }
+    .dash-solde .dash-value { color: var(--primary); }
+    .dash-fixes { border-left: 4px solid var(--cat-urgence); }
+    .dash-fixes .dash-value { color: var(--cat-urgence); }
+    .dash-eco { border-left: 4px solid var(--cat-epargne-lt); }
+    .dash-eco .dash-value { color: var(--cat-epargne-lt); }
+    .dash-dispo { border-left: 4px solid var(--cat-nourriture); }
+    .dash-dispo .dash-value { color: var(--cat-nourriture); }
+
+    .nav-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .nav-card {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer; text-align: left;
+      font-family: inherit; color: var(--text);
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .nav-card-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--primary-soft);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .nav-card-body { flex: 1; min-width: 0; }
+    .nav-card-title {
+      font-size: 1rem; font-weight: 700; margin-bottom: 2px;
+      color: var(--text);
+    }
+    .nav-card-sub {
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .nav-card-arrow {
+      font-size: 1.2rem; color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+    .nav-card:hover .nav-card-arrow {
+      color: var(--primary); transform: translateX(3px);
+    }
+
+    /* ===== CARDS / FORMS ===== */
     .card {
-      background:var(--card-bg); border:var(--border-width) solid var(--border);
-      padding:1rem; box-shadow:var(--shadow); border-left-width:8px; min-width:0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .card--solde { background:var(--card-solde-bg); border-left-color:var(--border); }
-    .card--libre { background:var(--card-libre-bg); border-left-color:var(--color-libre); }
-    .card--cagnotte { background:var(--card-cagnotte-bg); border-left-color:var(--color-cagnotte); }
-    .card--revenu { background:var(--card-revenu-bg); border-left-color:var(--color-revenu); }
-    .card--depense { background:var(--card-depense-bg); border-left-color:var(--color-depense); }
-    .card--dette { background:var(--card-dette-bg); border-left-color:var(--color-dette); }
-    .card__label { font-family:var(--font-mono); font-size:0.62rem; text-transform:uppercase; letter-spacing:1.4px; color:var(--text-secondary); margin-bottom:0.3rem; }
-    .card__amount { font-family:var(--font-mono); font-size:1.55rem; font-weight:700; letter-spacing:-0.8px; word-break:break-word; }
-    .card__sub { font-family:var(--font-mono); font-size:0.64rem; color:var(--text-secondary); margin-top:0.2rem; line-height:1.35; }
-    .card__amount--negative { color:var(--color-dette); }
+    .card-title {
+      font-size: 1.02rem; font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
 
-    /* ONGLETS */
-    .tabs { display:flex; gap:0; margin-bottom:0; flex-wrap:wrap; }
-    .tab-btn {
-      font-family:var(--font-heading); font-size:0.78rem; text-transform:uppercase;
-      letter-spacing:0.5px; padding:0.68rem 1.2rem; cursor:pointer;
-      background:var(--surface); color:var(--text);
-      border:var(--border-width) solid var(--border); border-bottom:none;
-      margin-right:-3px; transition:all var(--transition); position:relative; z-index:1;
-      white-space:nowrap;
+    .form-grid {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: flex-end;
     }
-    .tab-btn:hover { background:var(--text); color:var(--bg); }
-    .tab-btn--active {
-      background:var(--card-bg); border-bottom:var(--border-width) solid var(--card-bg);
-      z-index:2; top:3px; font-weight:900;
+    .field {
+      display: flex; flex-direction: column; gap: 6px;
+      flex: 0 0 auto;
     }
-    .tab-panel {
-      display:none; background:var(--card-bg);
-      border:var(--border-width) solid var(--border);
-      padding:1.4rem; box-shadow:var(--shadow);
-      animation:fadeIn 0.18s ease;
+    .field-grow { flex: 1 1 200px; }
+    .field label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--text-soft);
     }
-    .tab-panel--active { display:block; }
-    @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+    .field input, .field select {
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text); font-size: 0.92rem;
+      font-family: inherit; outline: none;
+      transition: all 0.15s;
+      min-height: 42px;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--primary); background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .field-action { flex: 0 0 auto; }
 
-    /* SECTIONS & FORMULAIRES */
-    .section-box {
-      background:var(--surface); border:2px solid var(--border);
-      padding:1rem; margin-bottom:1.25rem; min-width:0;
+    .btn {
+      padding: 10px 20px;
+      border: none; border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+      min-height: 42px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      white-space: nowrap;
     }
-    .section-title {
-      font-family:var(--font-heading); font-size:0.95rem; text-transform:uppercase;
-      margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;
+    .btn-primary {
+      background: var(--primary); color: var(--primary-text);
     }
-    .summary-strip {
-      display:flex; flex-wrap:wrap; gap:0.85rem 1.25rem; justify-content:space-between; align-items:center;
-      padding:0.8rem 1rem; margin-bottom:1.2rem;
-      background:var(--surface); border:2px solid var(--border);
-      font-family:var(--font-mono); font-size:0.8rem;
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ghost {
+      background: transparent; color: var(--text-soft);
+      border: 1.5px solid var(--border);
     }
-    .form-row { display:flex; flex-wrap:wrap; gap:0.55rem; margin-bottom:1rem; align-items:flex-end; }
-    .form-group { display:flex; flex-direction:column; gap:0.25rem; flex:1; min-width:105px; }
-    .form-group label { font-family:var(--font-mono); font-size:0.6rem; text-transform:uppercase; letter-spacing:1.3px; color:var(--text-secondary); font-weight:700; }
-    .fg-submit { flex:0 0 auto; min-width:auto; }
-    .input, .select {
-      font-family:var(--font-mono); font-size:0.84rem; padding:0.5rem 0.65rem;
-      background:var(--bg); color:var(--text);
-      border:var(--border-width) solid var(--border);
-      box-shadow:2px 2px 0px var(--border); transition:all var(--transition);
-      outline:none; width:100%; border-radius:0;
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--text); }
+    .btn-sm {
+      padding: 6px 12px; font-size: 0.82rem; min-height: 34px;
     }
-    .filter-bar { display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; }
-    .filter-bar select { flex:1; min-width:150px; }
+    .btn-danger {
+      background: transparent; color: var(--danger);
+      border: 1.5px solid transparent;
+    }
+    .btn-danger:hover { background: var(--danger-soft); border-color: var(--danger); }
+    .btn-icon {
+      width: 34px; height: 34px; padding: 0;
+      background: transparent; color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: all 0.15s;
+    }
+    .btn-icon:hover {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-icon.danger:hover {
+      background: var(--danger-soft); color: var(--danger);
+      border-color: var(--danger);
+    }
 
-    /* TABLEAUX DESKTOP */
-    .table-wrapper { overflow-x:auto; border:2px solid var(--border); margin-bottom:1rem; }
-    table { width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:0.78rem; min-width:540px; }
-    .table--compact { min-width:340px; }
-    thead th {
-      background:var(--text); color:var(--bg); padding:0.55rem 0.65rem;
-      font-family:var(--font-heading); font-size:0.64rem; text-transform:uppercase;
-      letter-spacing:1px; border:2px solid var(--border); white-space:nowrap; text-align:left;
+    /* ===== LISTES ===== */
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .list-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 0.15s;
     }
-    tbody td, tfoot td { padding:0.52rem 0.65rem; border:2px solid var(--border-light); vertical-align:middle; }
-    tbody tr:hover { background:var(--bg); }
-    .row-done { opacity:0.62; }
-    .row-done td { text-decoration:line-through; }
-    .row-done .actions-cell, .row-done .no-strike { text-decoration:none; }
-    .amount-cell { text-align:right; font-weight:700; white-space:nowrap; }
-    .actions-cell { text-align:center; white-space:nowrap; display:flex; gap:0.32rem; justify-content:center; align-items:center; }
-    .progress-bar-wrap { display:flex; align-items:center; gap:0.5rem; min-width:110px; }
-    .progress-bar { flex:1; height:14px; border:2px solid var(--border); background:var(--bg); min-width:60px; }
-    .progress-bar__fill { height:100%; background:var(--color-dette); transition:width 0.3s ease; }
-    .progress-bar__fill--ok { background:var(--color-revenu); }
-    .progress-bar__fill--warn { background:var(--color-depense); }
-    .progress-bar__fill--info { background:var(--color-cagnotte); }
-    .progress-text { font-family:var(--font-mono); font-size:0.7rem; font-weight:700; white-space:nowrap; }
+    .list-row:hover { border-color: var(--border-strong); }
+    .list-row.paid { opacity: 0.6; }
+    .list-row.paid .list-desc { text-decoration: line-through; }
+
     .badge {
-      display:inline-block; font-family:var(--font-mono); font-size:0.62rem;
-      padding:0.18rem 0.48rem; border:2px solid var(--border);
-      text-transform:uppercase; letter-spacing:0.8px; white-space:nowrap; font-weight:700;
+      display: inline-block; padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600;
+      white-space: nowrap;
     }
-    .badge--click { cursor:pointer; user-select:none; }
-    .badge--click:hover { opacity:0.8; }
-    .badge--ok { border-color:var(--color-revenu); color:var(--color-revenu); }
-    .badge--warn { border-color:var(--color-depense); color:var(--color-depense); }
-    .badge--danger { border-color:var(--color-dette); color:var(--color-dette); }
-    .badge--info { border-color:var(--color-libre); color:var(--color-libre); }
-    .badge--cagnotte { border-color:var(--color-cagnotte); color:var(--color-cagnotte); }
-    .check-box { width:20px; height:20px; cursor:pointer; accent-color:var(--color-revenu); vertical-align:middle; }
-    .split-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
-    .divider { border:none; border-top:3px dashed var(--border-light); margin:1.5rem 0; }
-    .empty-state { display:block; text-align:center; padding:1.4rem 0.75rem; font-family:var(--font-mono); color:var(--text-secondary); font-size:0.82rem; }
-    .total-row { background:var(--surface); border-top:3px solid var(--border); font-weight:900; }
-    .footer { text-align:center; margin-top:2rem; font-family:var(--font-mono); font-size:0.6rem; letter-spacing:2px; color:var(--text-secondary); text-transform:uppercase; }
+    .badge[data-cat="Salaire"] { background: var(--cat-salaire-bg); color: var(--cat-salaire); }
+    .badge[data-cat="Aide"] { background: var(--cat-aide-bg); color: var(--cat-aide); }
+    .badge[data-cat="Autre"] { background: var(--cat-autre-bg); color: var(--cat-autre); }
+    .badge[data-cat="Loyer"] { background: var(--cat-loyer-bg); color: var(--cat-loyer); }
+    .badge[data-cat="Frais téléphonique"] { background: var(--cat-telephone-bg); color: var(--cat-telephone); }
+    .badge[data-cat="Assurance"] { background: var(--cat-assurance-bg); color: var(--cat-assurance); }
+    .badge[data-cat="Habillement"] { background: var(--cat-habillement-bg); color: var(--cat-habillement); }
+    .badge[data-cat="Ménage"] { background: var(--cat-menage-bg); color: var(--cat-menage); }
+    .badge[data-cat="Nourriture"] { background: var(--cat-nourriture-bg); color: var(--cat-nourriture); }
+    .badge[data-cat="Urgence"] { background: var(--cat-urgence-bg); color: var(--cat-urgence); }
+    .badge[data-cat="Économie long terme"] { background: var(--cat-epargne-lt-bg); color: var(--cat-epargne-lt); }
+    .badge[data-cat="Économie court terme"] { background: var(--cat-epargne-ct-bg); color: var(--cat-epargne-ct); }
+    .badge[data-cat="Achats du mois"] { background: var(--cat-achats-bg); color: var(--cat-achats); }
 
-    /* LOGIN & MODALE */
-    .login-screen, .modal-overlay {
-      display:flex; position:fixed; top:0; left:0; width:100%; height:100%;
-      background:var(--bg); justify-content:center; align-items:center; z-index:999; padding:1rem;
+    .list-desc {
+      flex: 1; min-width: 0;
+      font-weight: 500; font-size: 0.95rem;
+      overflow: hidden; text-overflow: ellipsis;
     }
-    .modal-overlay { background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); z-index:1000; display:none; }
-    .modal-overlay--visible { display:flex; }
-    .login-screen--hidden { display:none; }
-    .login-box, .modal-box {
-      background:var(--surface); border:var(--border-width) solid var(--border);
-      padding:1.8rem; max-width:440px; width:100%; box-shadow:var(--shadow);
-      max-height:90vh; overflow-y:auto;
+    .list-amount {
+      font-weight: 700; font-size: 0.95rem;
+      white-space: nowrap;
+      color: var(--text);
     }
-    .login-box h2, .modal-box h2 { font-family:var(--font-heading); text-transform:uppercase; margin-bottom:0.6rem; font-size:1.15rem; }
-    .login-box p { font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary); margin-bottom:1.4rem; }
-    .login-box .form-group, .modal-box .form-group { margin-bottom:0.9rem; }
-    .login-box .btn { width:100%; justify-content:center; }
-    .modal-actions { display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1.2rem; }
-    .login-error { color:#ff4444; font-family:var(--font-mono); font-size:0.75rem; margin-top:0.75rem; display:none; }
-    .muted { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-secondary); }
+    .list-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-    /* TABLETTE */
-    @media (max-width: 960px) {
-      .split-grid { grid-template-columns:1fr; }
+    .empty-state {
+      padding: 40px 20px; text-align: center;
+      color: var(--text-muted); font-size: 0.92rem;
     }
+    .empty-state-icon { font-size: 2rem; margin-bottom: 10px; opacity: 0.5; }
 
-    /* ANDROID / MOBILE (<= 768px) */
-    @media (max-width: 768px) {
-      .app-container { padding:0.75rem 0.65rem 2.25rem; }
-
-      /* En-tete compact + tiroir Outils */
-      .header {
-        padding:0.85rem; gap:0.65rem; margin-bottom:0.9rem;
-        flex-direction:column; align-items:stretch;
-        box-shadow:3px 3px 0px var(--border);
-      }
-      .header__left { flex-direction:column; align-items:stretch; gap:0.6rem; width:100%; }
-      .header__title-row { width:100%; }
-      .header__title { font-size:1.12rem; }
-      .mobile-tools-btn {
-        display:inline-flex; padding:0.42rem 0.7rem; font-size:0.7rem;
-        box-shadow:2px 2px 0px var(--border); border-width:2px;
-      }
-      .month-box { justify-content:space-between; padding:0.4rem 0.65rem; width:100%; }
-      .month-box input { font-size:16px; }
-      .header__actions {
-        display:none; width:100%; padding-top:0.65rem;
-        border-top:2px dashed var(--border-light);
-      }
-      .header__actions--open {
-        display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;
-      }
-      .header__actions .btn, .header__actions .theme-toggle {
-        width:100%; min-height:42px; font-size:0.7rem; padding:0.5rem 0.6rem;
-      }
-      .header__actions .btn--danger { grid-column:1 / -1; }
-
-      /* Dashboard compact 2x3 */
-      .dashboard {
-        grid-template-columns:repeat(2, 1fr);
-        gap:0.6rem; margin-bottom:1rem;
-      }
-      .card {
-        padding:0.72rem 0.68rem; border-left-width:6px;
-        box-shadow:3px 3px 0px var(--border);
-      }
-      .card__label { font-size:0.56rem; letter-spacing:0.8px; margin-bottom:0.2rem; }
-      .card__amount { font-size:1.15rem; letter-spacing:-0.5px; }
-      .card__sub { font-size:0.58rem; line-height:1.3; }
-
-      /* Onglets glissables au doigt */
-      .tabs {
-        flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;
-        gap:0.4rem; padding:0.1rem 0.1rem 0.65rem; margin-bottom:0.15rem;
-        scrollbar-width:none;
-      }
-      .tabs::-webkit-scrollbar { display:none; }
-      .tab-btn {
-        flex:0 0 auto; border:2px solid var(--border); margin-right:0;
-        top:0; padding:0.62rem 0.88rem; font-size:0.72rem;
-        box-shadow:2px 2px 0px var(--border); min-height:42px;
-      }
-      .tab-btn--active {
-        top:0; background:var(--text); color:var(--bg);
-        border-color:var(--border); box-shadow:none;
-      }
-
-      /* Panneaux & sections */
-      .tab-panel { padding:0.85rem 0.72rem; box-shadow:3px 3px 0px var(--border); }
-      .section-box { padding:0.78rem; margin-bottom:0.9rem; }
-      .section-title { font-size:0.86rem; }
-      .summary-strip {
-        padding:0.7rem 0.75rem; gap:0.45rem 0.8rem; font-size:0.74rem;
-        flex-direction:column; align-items:flex-start;
-      }
-      .summary-strip .btn { width:100%; }
-
-      /* Formulaires tactiles (16px = pas de zoom auto sur Android) */
-      .form-row { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; margin-bottom:0.9rem; }
-      .form-group { min-width:0 !important; max-width:none !important; }
-      .fg-full, .fg-submit { grid-column:1 / -1; }
-      .fg-submit .btn { width:100%; min-height:44px; font-size:0.78rem; }
-      .input, .select { font-size:16px; min-height:44px; padding:0.52rem 0.62rem; }
-      .filter-bar { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
-      .filter-bar select { min-width:0; max-width:none !important; }
-      .filter-bar--single { grid-template-columns:1fr; }
-
-      /* Boutons tactiles */
-      .btn { min-height:42px; }
-      .btn--sm { min-height:36px; min-width:36px; padding:0.35rem 0.68rem; font-size:0.68rem; }
-      .check-box { width:22px; height:22px; }
-
-      /* TABLEAUX -> CARTES EMPILEES (ZERO SCROLL HORIZONTAL) */
-      .table-wrapper { border:none; overflow-x:visible; margin-bottom:0.75rem; }
-      table.resp-table, table.table--compact { display:block; min-width:0; width:100%; }
-      table.resp-table thead { display:none; }
-      table.resp-table tbody, table.resp-table tfoot {
-        display:flex; flex-direction:column; gap:0.65rem; width:100%;
-      }
-      table.resp-table tfoot { margin-top:0.65rem; }
-      table.resp-table tbody tr, table.resp-table tfoot tr {
-        display:block; border:2px solid var(--border);
-        background:var(--surface); box-shadow:2px 2px 0px var(--border);
-        padding:0.25rem 0.72rem;
-      }
-      table.resp-table tbody tr.empty-row {
-        border:2px dashed var(--border-light); box-shadow:none; background:transparent; padding:0;
-      }
-      table.resp-table tbody tr.empty-row td {
-        display:block; border:none; padding:0; text-align:center;
-      }
-      table.resp-table tbody tr.empty-row td::before { display:none; }
-      table.resp-table tbody td, table.resp-table tfoot td {
-        display:flex; justify-content:space-between; align-items:center;
-        gap:0.75rem; border:none; border-bottom:1px dashed var(--border-light);
-        padding:0.46rem 0; text-align:right; font-size:0.8rem;
-      }
-      table.resp-table tbody td:last-child, table.resp-table tfoot td:last-child {
-        border-bottom:none;
-      }
-      table.resp-table td[data-label]::before {
-        content: attr(data-label);
-        font-family:var(--font-heading); font-size:0.6rem; text-transform:uppercase;
-        letter-spacing:0.7px; color:var(--text-secondary); text-align:left;
-        flex-shrink:0; text-decoration:none; display:inline-block;
-      }
-      table.resp-table .mobile-hide { display:none !important; }
-      table.resp-table td.amount-cell { white-space:normal; }
-      table.resp-table td.actions-cell {
-        justify-content:flex-end; flex-wrap:wrap; padding:0.52rem 0 0.35rem;
-      }
-      table.resp-table td.actions-cell::before { margin-right:auto; }
-      table.resp-table .progress-bar-wrap {
-        flex:1; max-width:190px; min-width:110px; justify-content:flex-end;
-      }
-      table.resp-table .card-head-cell {
-        font-weight:900; border-bottom:2px solid var(--border); padding-bottom:0.5rem;
-      }
-      table.resp-table tr.row-done td::before { text-decoration:none; }
-
-      /* Modale mobile */
-      .login-box, .modal-box { padding:1.25rem; }
-      .modal-actions { flex-direction:column-reverse; }
-      .modal-actions .btn { width:100%; }
+    /* ===== SOLDE (tab revenus) ===== */
+    .solde-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #0a5f33 100%);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      color: var(--primary-text);
+      box-shadow: var(--shadow-md);
+      margin-top: 8px;
+    }
+    [data-theme="dark"] .solde-card {
+      background: linear-gradient(135deg, #1a5f3a 0%, #0d3a24 100%);
+      color: #e8f5ee;
+    }
+    .solde-label {
+      font-size: 0.85rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      opacity: 0.85; margin-bottom: 8px;
+    }
+    .solde-value {
+      font-size: 2.4rem; font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .solde-detail {
+      font-size: 0.85rem; opacity: 0.8;
+    }
+    .solde-card.negative {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
     }
 
+    /* ===== STATS (tab fixes) ===== */
+    .stats-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.03em; margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 1.4rem; font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .stat-primary { border-left: 4px solid var(--primary); }
+    .stat-primary .stat-value { color: var(--primary); }
+    .stat-warning { border-left: 4px solid var(--cat-urgence); }
+    .stat-warning .stat-value { color: var(--cat-urgence); }
+
+    /* ===== FIXES ROWS ===== */
+    .fix-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 0.15s;
+    }
+    .fix-row.paid { opacity: 0.6; }
+    .fix-row.paid .fix-name { text-decoration: line-through; }
+    .fix-check {
+      width: 22px; height: 22px; flex-shrink: 0;
+      cursor: pointer; accent-color: var(--primary);
+    }
+    .fix-body { flex: 1; min-width: 0; }
+    .fix-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 4px; flex-wrap: wrap;
+    }
+    .fix-name {
+      font-weight: 600; font-size: 0.95rem;
+      color: var(--text);
+    }
+    .fix-amount-line {
+      display: flex; align-items: center; gap: 8px;
+      flex-wrap: wrap; font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+    .fix-amount { font-weight: 700; color: var(--text); font-size: 0.95rem; }
+    .fix-budget-info {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 6px;
+    }
+    .fix-progress {
+      flex: 1; height: 6px; max-width: 180px;
+      background: var(--border);
+      border-radius: 999px; overflow: hidden;
+    }
+    .fix-progress-fill {
+      height: 100%; background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .fix-progress-fill.warn { background: var(--warning); }
+    .fix-progress-fill.danger { background: var(--danger); }
+    .fix-budget-text {
+      font-size: 0.8rem; color: var(--text-muted);
+      font-weight: 500;
+    }
+    .fix-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* ===== DETTES ===== */
+    .dette-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .dette-check {
+      width: 24px; height: 24px; flex-shrink: 0;
+      cursor: pointer; accent-color: var(--primary);
+    }
+    .dette-body { flex: 1; min-width: 0; }
+    .dette-motif {
+      font-weight: 600; font-size: 0.95rem; margin-bottom: 4px;
+    }
+    .dette-amounts {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .dette-amounts strong { color: var(--text); }
+    .dette-progress {
+      height: 5px; background: var(--border);
+      border-radius: 999px; overflow: hidden;
+      margin-top: 8px; max-width: 240px;
+    }
+    .dette-progress-fill {
+      height: 100%; background: var(--primary);
+      transition: width 0.3s;
+    }
+    .dette-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* ===== MODAL ===== */
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 200;
+    }
+    .modal.show { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 480px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-card h2 {
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .modal-body .field { margin-bottom: 14px; }
+    .modal-body .field label { display: block; }
+    .modal-body .field input,
+    .modal-body .field select { width: 100%; }
+    .modal-actions {
+      display: flex; gap: 10px; justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 720px) {
+      html { font-size: 14px; }
+      .header-inner { padding: 12px 16px; }
+      .brand-name { display: none; }
+      .main { padding: 20px 16px 60px; }
+      .dashboard { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+      .dash-card { padding: 14px 16px; }
+      .dash-value { font-size: 1.15rem; }
+      .nav-cards { grid-template-columns: 1fr; gap: 10px; }
+      .nav-card { padding: 16px; }
+      .nav-card-icon { width: 42px; height: 42px; font-size: 1.2rem; }
+      .card { padding: 16px; margin-bottom: 12px; }
+      .form-grid { gap: 10px; }
+      .field-grow { flex: 1 1 100%; }
+      .field-action { flex: 1 1 100%; }
+      .field-action .btn { width: 100%; }
+      .field input, .field select { font-size: 16px; }
+      .stats-row { gap: 10px; }
+      .stat-card { padding: 14px 16px; }
+      .stat-value { font-size: 1.1rem; }
+      .solde-card { padding: 24px 20px; }
+      .solde-value { font-size: 1.8rem; }
+      .page-title { font-size: 1.3rem; }
+      .fix-row { padding: 12px; gap: 10px; flex-wrap: wrap; }
+      .fix-actions { flex: 0 0 100%; justify-content: flex-end; }
+      .list-row { padding: 12px; }
+      .dette-row { flex-wrap: wrap; padding: 14px; }
+      .dette-actions { flex: 0 0 100%; justify-content: flex-end; }
+    }
     @media (max-width: 380px) {
-      .card__amount { font-size:1.02rem; }
-      .form-row { grid-template-columns:1fr; }
-      .filter-bar { grid-template-columns:1fr; }
+      .dashboard { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-theme="dark">
+<body data-theme="light">
 
-  <!-- Ecran de connexion opaque -->
+  <!-- ===== LOGIN ===== -->
   <div class="login-screen" id="loginScreen">
-    <div class="login-box">
-      <h2>Acces Prive</h2>
-      <p>Authentification requise pour charger vos donnees.</p>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" class="input" id="loginEmail" placeholder="votre@email.fr" autocomplete="username" />
-      </div>
-      <div class="form-group">
-        <label>Mot de passe</label>
-        <input type="password" class="input" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
-      </div>
-      <button class="btn btn--primary" onclick="authentifier()">Se connecter</button>
-      <div class="login-error" id="loginError">Erreur d'identification</div>
+    <div class="login-card">
+      <div class="login-logo">💰</div>
+      <h1>Bienvenue</h1>
+      <p>Connectez-vous pour accéder à votre budget</p>
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" autocomplete="username" placeholder="votre@email.fr" />
+      <label for="loginPassword">Mot de passe</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••" />
+      <button onclick="authentifier()">Se connecter</button>
+      <div class="login-error" id="loginError">Identifiants invalides</div>
     </div>
   </div>
 
-  <!-- Fenetre modale universelle d'edition -->
-  <div class="modal-overlay" id="editModal" onclick="if (event.target === this) fermerModal()">
-    <div class="modal-box">
-      <h2 id="editModalTitle">Modifier</h2>
-      <div id="editModalBody"></div>
-      <div class="modal-actions">
-        <button class="btn" onclick="fermerModal()">Annuler</button>
-        <button class="btn btn--primary" id="editModalSaveBtn" onclick="sauvegarderModal()">Enregistrer</button>
-      </div>
-    </div>
-  </div>
+  <!-- ===== APP ===== -->
+  <div class="app" id="appContent">
 
-  <div class="app-container" id="appContent">
-    <div class="error-banner" id="fbErrorBanner"></div>
-
-    <header class="header">
-      <div class="header__left">
-        <div class="header__title-row">
-          <h1 class="header__title">Mon Espace Budget</h1>
-          <button class="btn mobile-tools-btn" id="mobileToolsToggle" onclick="toggleMobileMenu()">☰ Outils</button>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">💰</span>
+          <span class="brand-name">Mon Budget</span>
         </div>
-        <label class="month-box">
-          <span>Mois :</span>
-          <input type="month" id="monthPicker" onchange="changerMois(this.value)" />
-        </label>
+        <div class="header-actions">
+          <input type="month" class="month-picker" id="monthPicker" onchange="changerMois(this.value)" />
+          <button class="icon-btn" onclick="toggleTheme()" title="Changer le thème" id="themeBtn">☾</button>
+          <button class="icon-btn" onclick="seDeconnecter()" title="Déconnexion">↪</button>
+        </div>
       </div>
-      <div class="header__actions" id="headerActions">
-        <button class="btn btn--primary" onclick="exportToExcel()">Export Excel</button>
-        <button class="btn" onclick="exportToJSON()">Export JSON</button>
-        <button class="btn" onclick="document.getElementById('jsonFileInput').click()">Import JSON</button>
-        <input type="file" id="jsonFileInput" accept=".json" style="display:none" onchange="importFromJSON(event)" />
-        <button class="theme-toggle" onclick="toggleTheme()">
-          <span id="themeIcon">☽</span> <span id="themeLabel">Sombre</span>
-        </button>
-        <button class="btn btn--danger" onclick="seDeconnecter()">Deconnexion</button>
-      </div>
+      <nav class="app-nav">
+        <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">Accueil</button>
+        <button class="nav-tab" data-tab="revenus" onclick="switchTab('revenus')">Revenus</button>
+        <button class="nav-tab" data-tab="fixes" onclick="switchTab('fixes')">Fixes</button>
+        <button class="nav-tab" data-tab="variables" onclick="switchTab('variables')">Variables</button>
+        <button class="nav-tab" data-tab="dettes" onclick="switchTab('dettes')">Dettes</button>
+      </nav>
     </header>
 
-    <!-- DASHBOARD 6 CARTES (3x2 PC / 2x3 ANDROID) -->
-    <section class="dashboard">
-      <div class="card card--solde">
-        <p class="card__label">Solde (<span class="lbl-mois">mois</span>)</p>
-        <p class="card__amount" id="cardSolde">0,00 €</p>
-        <p class="card__sub">Revenus - Depenses du mois</p>
-      </div>
-      <div class="card card--libre">
-        <p class="card__label">Reste libre (<span class="lbl-mois">mois</span>)</p>
-        <p class="card__amount" id="cardLibre">0,00 €</p>
-        <p class="card__sub" id="cardLibreSub">Fixes : 0,00 € | Cagnottes (mois) : 0,00 €</p>
-      </div>
-      <div class="card card--cagnotte">
-        <p class="card__label">Total Wish List</p>
-        <p class="card__amount" id="cardWishList">0,00 €</p>
-        <p class="card__sub">Reste libre si tout achete : <strong id="cardWishResteLibre">0,00 €</strong></p>
-      </div>
-      <div class="card card--revenu">
-        <p class="card__label">Revenus (<span class="lbl-mois">mois</span>)</p>
-        <p class="card__amount" id="cardRevenusMois">0,00 €</p>
-        <p class="card__sub" id="cardRevenusSub">0 entree ce mois</p>
-      </div>
-      <div class="card card--depense">
-        <p class="card__label">Depenses (<span class="lbl-mois">mois</span>)</p>
-        <p class="card__amount" id="cardDepensesMois">0,00 €</p>
-        <p class="card__sub" id="cardDepensesSub">Fixes : 0,00 € | Plafonds : 0,00 €</p>
-      </div>
-      <div class="card card--dette">
-        <p class="card__label">Dette restante</p>
-        <p class="card__amount" id="cardDettes">0,00 €</p>
-        <p class="card__sub">Suivi Garant</p>
-      </div>
-    </section>
+    <main class="main">
 
-    <!-- 5 ONGLETS -->
-    <div class="tabs">
-      <button class="tab-btn tab-btn--active" onclick="switchTab('revenus')" id="tabBtnRevenus">1. Revenus</button>
-      <button class="tab-btn" onclick="switchTab('fixes')" id="tabBtnFixes">2. Depenses fixes</button>
-      <button class="tab-btn" onclick="switchTab('plafonds')" id="tabBtnPlafonds">3. Depenses a plafond</button>
-      <button class="tab-btn" onclick="switchTab('cagnottes')" id="tabBtnCagnottes">4. Cagnottes</button>
-      <button class="tab-btn" onclick="switchTab('dettes')" id="tabBtnDettes">5. Dettes</button>
+      <!-- ===== HOME ===== -->
+      <section class="tab-content active" id="tab-home">
+        <div class="dashboard">
+          <div class="dash-card dash-solde">
+            <div class="dash-label">Solde</div>
+            <div class="dash-value" id="dashSolde">0,00 €</div>
+          </div>
+          <div class="dash-card dash-fixes">
+            <div class="dash-label">Fixes à payer</div>
+            <div class="dash-value" id="dashFixes">0,00 €</div>
+          </div>
+          <div class="dash-card dash-eco">
+            <div class="dash-label">Éco. LT</div>
+            <div class="dash-value" id="dashEco">0,00 €</div>
+          </div>
+          <div class="dash-card dash-dispo">
+            <div class="dash-label">Dispo achats</div>
+            <div class="dash-value" id="dashDispo">0,00 €</div>
+          </div>
+        </div>
+
+        <div class="nav-cards">
+          <button class="nav-card" onclick="switchTab('revenus')">
+            <div class="nav-card-icon">💵</div>
+            <div class="nav-card-body">
+              <div class="nav-card-title">Revenus</div>
+              <div class="nav-card-sub" id="navRevenusSub">0 € ce mois</div>
+            </div>
+            <div class="nav-card-arrow">→</div>
+          </button>
+          <button class="nav-card" onclick="switchTab('fixes')">
+            <div class="nav-card-icon">📋</div>
+            <div class="nav-card-body">
+              <div class="nav-card-title">Charges fixes</div>
+              <div class="nav-card-sub" id="navFixesSub">0 € restant</div>
+            </div>
+            <div class="nav-card-arrow">→</div>
+          </button>
+          <button class="nav-card" onclick="switchTab('variables')">
+            <div class="nav-card-icon">🛒</div>
+            <div class="nav-card-body">
+              <div class="nav-card-title">Dépenses variables</div>
+              <div class="nav-card-sub" id="navVariablesSub">0 € ce mois</div>
+            </div>
+            <div class="nav-card-arrow">→</div>
+          </button>
+          <button class="nav-card" onclick="switchTab('dettes')">
+            <div class="nav-card-icon">💳</div>
+            <div class="nav-card-body">
+              <div class="nav-card-title">Dettes</div>
+              <div class="nav-card-sub" id="navDettesSub">0 € restant</div>
+            </div>
+            <div class="nav-card-arrow">→</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== REVENUS ===== -->
+      <section class="tab-content" id="tab-revenus">
+        <h1 class="page-title">Revenus</h1>
+
+        <div class="card">
+          <div class="card-title">Ajouter un revenu</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Catégorie</label>
+              <select id="revCat">
+                <option value="Salaire">Salaire</option>
+                <option value="Aide">Aide</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field field-grow">
+              <label>Description</label>
+              <input type="text" id="revDesc" placeholder="Ex: Salaire de janvier" />
+            </div>
+            <div class="field">
+              <label>Montant (€)</label>
+              <input type="number" id="revMontant" placeholder="0,00" step="0.01" min="0" />
+            </div>
+            <div class="field field-action">
+              <button class="btn btn-primary" onclick="ajouterRevenu()">+ Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Liste des revenus</div>
+          <div class="list" id="revenusList"></div>
+        </div>
+
+        <div class="solde-card" id="soldeCard">
+          <div class="solde-label">Solde du mois</div>
+          <div class="solde-value" id="soldeValue">0,00 €</div>
+          <div class="solde-detail" id="soldeDetail">Revenus 0 € · Dépenses 0 €</div>
+        </div>
+      </section>
+
+      <!-- ===== FIXES ===== -->
+      <section class="tab-content" id="tab-fixes">
+        <h1 class="page-title">Charges fixes</h1>
+
+        <div class="stats-row">
+          <div class="stat-card stat-primary">
+            <div class="stat-label">Total fixes</div>
+            <div class="stat-value" id="fixesTotal">0,00 €</div>
+          </div>
+          <div class="stat-card stat-warning">
+            <div class="stat-label">Reste à payer</div>
+            <div class="stat-value" id="fixesReste">0,00 €</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ajouter une charge fixe</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Catégorie</label>
+              <select id="fixeCat">
+                <option value="Loyer">Loyer</option>
+                <option value="Frais téléphonique">Frais téléphonique</option>
+                <option value="Assurance">Assurance</option>
+                <option value="Habillement">Habillement</option>
+                <option value="Ménage">Ménage</option>
+                <option value="Nourriture">Nourriture</option>
+                <option value="Urgence">Urgence</option>
+              </select>
+            </div>
+            <div class="field field-grow">
+              <label>Description</label>
+              <input type="text" id="fixeDesc" placeholder="Ex: Loyer appartement" />
+            </div>
+            <div class="field">
+              <label>Montant (€)</label>
+              <input type="number" id="fixeMontant" placeholder="0,00" step="0.01" min="0" />
+            </div>
+            <div class="field field-action">
+              <button class="btn btn-primary" onclick="ajouterFixe()">+ Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Liste des charges fixes</div>
+          <div class="list" id="fixesList"></div>
+        </div>
+      </section>
+
+      <!-- ===== VARIABLES ===== -->
+      <section class="tab-content" id="tab-variables">
+        <h1 class="page-title">Dépenses variables</h1>
+
+        <div class="card">
+          <div class="card-title">Ajouter une dépense</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Catégorie</label>
+              <select id="varCat">
+                <option value="Économie long terme">Économie long terme</option>
+                <option value="Économie court terme">Économie court terme</option>
+                <option value="Achats du mois">Achats du mois</option>
+              </select>
+            </div>
+            <div class="field field-grow">
+              <label>Description</label>
+              <input type="text" id="varDesc" placeholder="Ex: Livret A, Restaurant..." />
+            </div>
+            <div class="field">
+              <label>Montant (€)</label>
+              <input type="number" id="varMontant" placeholder="0,00" step="0.01" min="0" />
+            </div>
+            <div class="field field-action">
+              <button class="btn btn-primary" onclick="ajouterVariable()">+ Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Liste des dépenses variables</div>
+          <div class="list" id="variablesList"></div>
+        </div>
+      </section>
+
+      <!-- ===== DETTES ===== -->
+      <section class="tab-content" id="tab-dettes">
+        <h1 class="page-title">Dettes</h1>
+
+        <div class="card">
+          <div class="card-title">Ajouter une dette</div>
+          <div class="form-grid">
+            <div class="field field-grow">
+              <label>Motif</label>
+              <input type="text" id="detteMotif" placeholder="Ex: Prêt étudiant" />
+            </div>
+            <div class="field">
+              <label>Montant total (€)</label>
+              <input type="number" id="detteMontant" placeholder="0,00" step="0.01" min="0" />
+            </div>
+            <div class="field">
+              <label>Déjà remboursé (€)</label>
+              <input type="number" id="detteRemb" placeholder="0,00" step="0.01" min="0" value="0" />
+            </div>
+            <div class="field field-action">
+              <button class="btn btn-primary" onclick="ajouterDette()">+ Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Mes dettes</div>
+          <div class="list" id="dettesList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal" id="editModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <h2 id="editModalTitle">Modifier</h2>
+      <div class="modal-body" id="editModalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+        <button class="btn btn-primary" onclick="saveModal()">Enregistrer</button>
+      </div>
     </div>
-
-    <!-- ONGLET 1 : REVENUS -->
-    <section class="tab-panel tab-panel--active" id="panelRevenus">
-      <div class="form-row">
-        <div class="form-group fg-full"><label>Description</label><input type="text" class="input" id="revDesc" placeholder="Ex: Solde compte bancaire, Alternance, APL..."></div>
-        <div class="form-group" style="max-width:140px;"><label>Montant (€)</label><input type="number" class="input" id="revMontant" placeholder="0.00" step="any" min="0" inputmode="decimal"></div>
-        <div class="form-group" style="max-width:150px;"><label>Date</label><input type="date" class="input" id="revDate"></div>
-        <div class="form-group fg-full" style="max-width:225px;">
-          <label>Categorie</label>
-          <select class="select" id="revCategorie">
-            <option value="Salaires">Salaires (Alternance / Job)</option>
-            <option value="Aides">Aides (APL, Mobili-jeunes...)</option>
-            <option value="Cadeaux">Cadeaux</option>
-            <option value="Solde bancaire">Solde bancaire (Reste compte)</option>
-          </select>
-        </div>
-        <div class="form-group fg-submit"><button class="btn" onclick="ajouterRevenu()">Ajouter</button></div>
-      </div>
-      <div class="filter-bar">
-        <select id="filtreRevenuPeriode" class="select" style="max-width:200px;" onchange="renderRevenus()">
-          <option value="mois">Mois selectionne</option>
-          <option value="tout">Tout l'historique</option>
-        </select>
-        <select id="filtreRevenuCat" class="select" style="max-width:240px;" onchange="renderRevenus()">
-          <option value="">Toutes les categories</option>
-          <option value="Salaires">Salaires</option>
-          <option value="Aides">Aides</option>
-          <option value="Cadeaux">Cadeaux</option>
-          <option value="Solde bancaire">Solde bancaire</option>
-        </select>
-      </div>
-      <div class="table-wrapper">
-        <table class="resp-table">
-          <thead><tr><th>Date</th><th>Description</th><th>Categorie</th><th style="text-align:right">Montant</th><th style="text-align:center">Actions</th></tr></thead>
-          <tbody id="tableRevenus"></tbody>
-          <tfoot>
-            <tr class="total-row">
-              <td colspan="3" class="mobile-hide">Total affiche</td>
-              <td class="amount-cell" data-label="Total affiche" id="revTotalFiltre">0,00 €</td>
-              <td class="mobile-hide"></td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- ONGLET 2 : DEPENSES FIXES -->
-    <section class="tab-panel" id="panelFixes">
-      <div class="summary-strip">
-        <div><strong>Total mensuel fixe :</strong> <span id="fixeTotalMois">0,00 €</span></div>
-        <div><strong>Paye (<span class="lbl-mois">mois</span>) :</strong> <span id="fixePayeMois" style="color:var(--color-revenu)">0,00 €</span></div>
-        <div><strong>Reste a payer :</strong> <span id="fixeRestantMois" style="color:var(--color-depense)">0,00 €</span></div>
-        <button class="btn btn--sm" id="btnPrefillFixes" style="display:none;" onclick="preremplirChargesFixes()">Pre-remplir mes 7 charges</button>
-      </div>
-      <div class="form-row">
-        <div class="form-group fg-full"><label>Charge fixe mensuelle</label><input type="text" class="input" id="fixeNom" placeholder="Ex: Loyer, Assurance trottinette, Electricite..."></div>
-        <div class="form-group" style="max-width:150px;"><label>Montant / mois (€)</label><input type="number" class="input" id="fixeMontant" placeholder="0.00" step="any" min="0" inputmode="decimal"></div>
-        <div class="form-group" style="max-width:140px;"><label>Jour prelevement</label><input type="number" class="input" id="fixeJour" placeholder="Ex: 5" min="1" max="31" inputmode="numeric"></div>
-        <div class="form-group fg-submit"><button class="btn" onclick="ajouterChargeFixe()">Ajouter</button></div>
-      </div>
-      <div class="table-wrapper">
-        <table class="resp-table">
-          <thead>
-            <tr>
-              <th>Statut (<span class="lbl-mois">mois</span>)</th>
-              <th>Charge fixe</th>
-              <th>Echeance</th>
-              <th style="text-align:right">Montant mensuel</th>
-              <th style="text-align:center">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="tableFixes"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : DEPENSES A PLAFOND (+ INVENTAIRE & COURSES) -->
-    <section class="tab-panel" id="panelPlafonds">
-      <div class="split-grid">
-        <!-- PLAFOND 1 : VIVRES, HYGIENE & MENAGE -->
-        <div class="section-box">
-          <div class="section-title">
-            <span>1. Vivres, Hygiene &amp; Menage</span>
-            <button class="btn btn--sm" onclick="modifierPlafond('vivres')">✎ Plafond (<span class="lbl-mois">mois</span>)</button>
-          </div>
-          <div style="margin-bottom:0.75rem;">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.78rem;margin-bottom:0.35rem;gap:0.5rem;flex-wrap:wrap;">
-              <span>Depense : <strong id="vivresDepense">0,00 €</strong> / <strong id="vivresPlafond">0,00 €</strong></span>
-              <span id="vivresResteBadge" class="badge badge--info">A definir</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar"><div class="progress-bar__fill progress-bar__fill--ok" id="vivresBar" style="width:0%;"></div></div>
-              <span class="progress-text" id="vivresPct">0%</span>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group fg-full"><label>Course / Achat</label><input type="text" class="input" id="vivresDesc" placeholder="Ex: Lidl, Lessive..."></div>
-            <div class="form-group" style="max-width:105px;"><label>Montant (€)</label><input type="number" class="input" id="vivresMontant" placeholder="0.00" step="any" min="0.01" inputmode="decimal"></div>
-            <div class="form-group" style="max-width:135px;"><label>Date</label><input type="date" class="input" id="vivresDate"></div>
-            <div class="form-group fg-submit"><button class="btn btn--sm" onclick="ajouterDepensePlafond('vivres')">+ Ajouter</button></div>
-          </div>
-          <div class="table-wrapper" style="margin-bottom:0;">
-            <table class="resp-table table--compact">
-              <thead><tr><th>Date</th><th>Description</th><th style="text-align:right">Montant</th><th style="text-align:center">Actions</th></tr></thead>
-              <tbody id="tableVivres"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- PLAFOND 2 : SORTIES & IMPREVUS -->
-        <div class="section-box">
-          <div class="section-title">
-            <span>2. Sorties &amp; Imprevus</span>
-            <button class="btn btn--sm" onclick="modifierPlafond('sorties')">✎ Plafond (<span class="lbl-mois">mois</span>)</button>
-          </div>
-          <div style="margin-bottom:0.75rem;">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.78rem;margin-bottom:0.35rem;gap:0.5rem;flex-wrap:wrap;">
-              <span>Depense : <strong id="sortiesDepense">0,00 €</strong> / <strong id="sortiesPlafond">0,00 €</strong></span>
-              <span id="sortiesResteBadge" class="badge badge--info">A definir</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar"><div class="progress-bar__fill progress-bar__fill--ok" id="sortiesBar" style="width:0%;"></div></div>
-              <span class="progress-text" id="sortiesPct">0%</span>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group fg-full"><label>Sortie / Imprevu</label><input type="text" class="input" id="sortiesDesc" placeholder="Ex: Resto amis, Coiffeur..."></div>
-            <div class="form-group" style="max-width:105px;"><label>Montant (€)</label><input type="number" class="input" id="sortiesMontant" placeholder="0.00" step="any" min="0.01" inputmode="decimal"></div>
-            <div class="form-group" style="max-width:135px;"><label>Date</label><input type="date" class="input" id="sortiesDate"></div>
-            <div class="form-group fg-submit"><button class="btn btn--sm" onclick="ajouterDepensePlafond('sorties')">+ Ajouter</button></div>
-          </div>
-          <div class="table-wrapper" style="margin-bottom:0;">
-            <table class="resp-table table--compact">
-              <thead><tr><th>Date</th><th>Description</th><th style="text-align:right">Montant</th><th style="text-align:center">Actions</th></tr></thead>
-              <tbody id="tableSorties"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <hr class="divider" />
-
-      <!-- INVENTAIRE & LISTE DE COURSES -->
-      <div class="split-grid">
-        <div>
-          <div class="section-title">
-            <span>Inventaire (Frigo / Placard / Hygiene)</span>
-            <span class="muted">Clic statut = changer</span>
-          </div>
-          <div class="form-row">
-            <div class="form-group fg-full"><label>Produit</label><input type="text" class="input" id="invNom" placeholder="Ex: Riz, Oeufs, Gel douche..."></div>
-            <div class="form-group" style="max-width:155px;">
-              <label>Zone</label>
-              <select class="select" id="invZone">
-                <option value="Frigo">Frigo</option>
-                <option value="Placard">Placard</option>
-                <option value="Hygiene & Menage">Hygiene &amp; Menage</option>
-              </select>
-            </div>
-            <div class="form-group" style="max-width:115px;">
-              <label>Etat</label>
-              <select class="select" id="invStatut">
-                <option value="ok">En stock</option>
-                <option value="bas">Bas</option>
-                <option value="epuise">Epuise</option>
-              </select>
-            </div>
-            <div class="form-group fg-submit"><button class="btn btn--sm" onclick="ajouterInventaire()">+ Ajouter</button></div>
-          </div>
-          <div class="filter-bar">
-            <select id="filtreInvZone" class="select" onchange="renderInventaire()">
-              <option value="">Toutes les zones</option>
-              <option value="Frigo">Frigo</option>
-              <option value="Placard">Placard</option>
-              <option value="Hygiene & Menage">Hygiene &amp; Menage</option>
-            </select>
-            <select id="filtreInvStatut" class="select" onchange="renderInventaire()">
-              <option value="">Tous les etats</option>
-              <option value="alerte">A racheter (Bas / Epuise)</option>
-              <option value="ok">En stock</option>
-            </select>
-          </div>
-          <div class="table-wrapper">
-            <table class="resp-table table--compact">
-              <thead><tr><th>Produit</th><th>Zone</th><th>Etat</th><th style="text-align:center">Action</th></tr></thead>
-              <tbody id="tableInventaire"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div>
-          <div class="section-title">
-            <span>Liste de Courses</span>
-            <button class="btn btn--sm btn--ok" onclick="validerCoursesCochees()">Valider achats → Plafond</button>
-          </div>
-          <div class="form-row">
-            <div class="form-group fg-full"><label>A acheter</label><input type="text" class="input" id="courseNom" placeholder="Ex: Bananes, Lait, Savon..."></div>
-            <div class="form-group" style="max-width:80px;"><label>Qte</label><input type="text" class="input" id="courseQte" placeholder="1"></div>
-            <div class="form-group" style="max-width:120px;">
-              <label>Besoin</label>
-              <select class="select" id="courseHorizon">
-                <option value="semaine">Semaine</option>
-                <option value="mois">Mois</option>
-              </select>
-            </div>
-            <div class="form-group fg-submit"><button class="btn btn--sm" onclick="ajouterCourse()">+ Ajouter</button></div>
-          </div>
-          <div class="filter-bar filter-bar--single">
-            <select id="filtreCourseHorizon" class="select" onchange="renderCourses()">
-              <option value="">Semaine + Mois</option>
-              <option value="semaine">Cette semaine</option>
-              <option value="mois">Ce mois</option>
-            </select>
-          </div>
-          <div class="table-wrapper">
-            <table class="resp-table table--compact">
-              <thead><tr><th style="width:36px;">OK</th><th>Article</th><th>Besoin</th><th style="text-align:center">×</th></tr></thead>
-              <tbody id="tableCourses"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONGLET 4 : CAGNOTTES -->
-    <section class="tab-panel" id="panelCagnottes">
-      <div class="summary-strip">
-        <div><strong>Reste libre (<span class="lbl-mois">mois</span>) :</strong> <span id="cagResteLibre" style="font-weight:900;">0,00 €</span></div>
-        <div><strong>Depose (<span class="lbl-mois">mois</span>) :</strong> <span id="cagDeposeMois">0,00 €</span></div>
-        <div><strong>Total cumule (actives) :</strong> <span id="cagTotalDepose">0,00 €</span></div>
-        <div><strong>Reste a financer (Wish List) :</strong> <span id="cagObjectifRestant">0,00 €</span></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group fg-full"><label>Nom de la cagnotte</label><input type="text" class="input" id="cagNom" placeholder="Ex: Livret A, iPad 9e gen, Casque VR, Switch 2..."></div>
-        <div class="form-group fg-full" style="max-width:185px;">
-          <label>Type</label>
-          <select class="select" id="cagType">
-            <option value="wishlist">Wish List (Achat)</option>
-            <option value="epargne">Economies / Livret A</option>
-          </select>
-        </div>
-        <div class="form-group" style="max-width:140px;"><label>Objectif (€)</label><input type="number" class="input" id="cagObjectif" placeholder="0 = libre" step="any" min="0" inputmode="decimal"></div>
-        <div class="form-group" style="max-width:165px;"><label>Deja depose (€)</label><input type="number" class="input" id="cagInit" placeholder="0.00" step="any" min="0" value="0" inputmode="decimal"></div>
-        <div class="form-group fg-submit"><button class="btn" onclick="ajouterCagnotte()">Creer</button></div>
-      </div>
-      <div class="table-wrapper">
-        <table class="resp-table">
-          <thead>
-            <tr>
-              <th>Cagnotte</th>
-              <th>Type</th>
-              <th style="text-align:right">Depose (cumule)</th>
-              <th style="text-align:right">Objectif</th>
-              <th>Progression</th>
-              <th style="text-align:center">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="tableCagnottes"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ONGLET 5 : DETTES -->
-    <section class="tab-panel" id="panelDettes">
-      <div class="form-row">
-        <div class="form-group fg-full"><label>Motif du pret</label><input type="text" class="input" id="pretMotif" placeholder="Ex: Loyer, Frais scolarite..."></div>
-        <div class="form-group" style="max-width:150px;"><label>Montant total (€)</label><input type="number" class="input" id="pretMontant" placeholder="0.00" step="any" min="0.01" inputmode="decimal"></div>
-        <div class="form-group" style="max-width:150px;"><label>Deja rembourse (€)</label><input type="number" class="input" id="pretRembourse" placeholder="0.00" step="any" min="0" value="0" inputmode="decimal"></div>
-        <div class="form-group fg-submit"><button class="btn" onclick="ajouterPret()">Ajouter pret</button></div>
-      </div>
-      <div class="table-wrapper">
-        <table class="resp-table">
-          <thead><tr><th>Motif</th><th style="text-align:right">Total</th><th style="text-align:right">Rembourse</th><th style="text-align:right">Restant</th><th>Progression</th><th style="text-align:center">Action</th></tr></thead>
-          <tbody id="tablePrets"></tbody>
-        </table>
-      </div>
-      <div class="table-wrapper" style="margin-top:1rem;">
-        <table class="resp-table">
-          <thead><tr><th colspan="5">Progression globale</th></tr></thead>
-          <tbody><tr class="total-row">
-            <td data-label="Synthese" class="card-head-cell">Total Garant</td>
-            <td data-label="Total du" id="totalDu" class="amount-cell">0,00 €</td>
-            <td data-label="Rembourse" id="totalRembourse" class="amount-cell">0,00 €</td>
-            <td data-label="Restant" id="totalRestant" class="amount-cell">0,00 €</td>
-            <td data-label="Progression"><div class="progress-bar-wrap"><div class="progress-bar"><div class="progress-bar__fill" id="barreGlobaleFill" style="width:0%;"></div></div><span class="progress-text" id="pourcentageGlobal">0%</span></div></td>
-          </tr></tbody>
-        </table>
-      </div>
-    </section>
-
-    <footer class="footer">© 2026 • Espace Budget Personnel • Donnees synchronisees</footer>
   </div>
 
   <script>
+    // ============================================================
+    // FIREBASE
+    // ============================================================
     const firebaseConfig = {
       apiKey: "AIzaSyA43XhbbuyH9T4pLplJe9mtiS3a9nQ4RFA",
       authDomain: "budget-faniry-version-1.firebaseapp.com",
@@ -825,1253 +961,740 @@
       messagingSenderId: "805343864535",
       appId: "1:805343864535:web:3ecb04d66c7744eb95b292"
     };
-
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.database();
 
-    const HORS_SOLDE_VAL = '__HORS_SOLDE__';
+    const refs = {
+      revenus: db.ref('revenus'),
+      depenses: db.ref('depenses'),
+      fixes: db.ref('depensesFixes'),
+      prets: db.ref('prets'),
+      theme: db.ref('config/theme')
+    };
 
-    // Etat
-    let revenus = [];
-    let depenses = [];
-    let depensesFixes = [];
-    let cagnottes = [];
-    let inventaire = [];
-    let courses = [];
-    let prets = [];
-    let plafondsParMois = {};
-    let currentTheme = 'dark';
-    let selectedMonth = moisActuel();
-    let user = null;
-    let listenersStarted = false;
-    let modalSaveHandler = null;
+    // ============================================================
+    // STATE
+    // ============================================================
+    const S = {
+      user: null,
+      revenus: [],
+      depenses: [],
+      fixes: [],
+      prets: [],
+      month: currentMonth(),
+      theme: 'light',
+      listening: false,
+      modalSave: null
+    };
 
-    // References Firebase
-    const refRevenus = db.ref('revenus');
-    const refDepenses = db.ref('depenses');
-    const refFixes = db.ref('depensesFixes');
-    const refCagnottes = db.ref('cagnottes');
-    const refInventaire = db.ref('inventaire');
-    const refCourses = db.ref('courses');
-    const refPrets = db.ref('prets');
-    const refPlafondsParMois = db.ref('config/plafondsParMois');
-    const refTheme = db.ref('config/theme');
+    const BUDGET_CATS = ['Habillement', 'Ménage', 'Nourriture'];
 
-    // Utilitaires robustes
+    // ============================================================
+    // UTILS
+    // ============================================================
+    function currentMonth() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+    }
+    function today() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
     function toNum(v) {
       if (typeof v === 'number') return isFinite(v) ? v : 0;
       if (typeof v === 'string') {
-        const n = parseFloat(v.replace(/\s/g, '').replace(',', '.'));
+        const n = parseFloat(v.replace(/\s/g,'').replace(',','.'));
         return isFinite(n) ? n : 0;
       }
       return 0;
     }
-    function round2(n) { return Math.round(toNum(n) * 100) / 100; }
-    function formatMontant(m) { return round2(m).toFixed(2).replace('.', ',') + ' €'; }
-    function dateAujourdhui() {
-      const now = new Date();
-      return now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    function r2(n) { return Math.round(toNum(n)*100)/100; }
+    function fmt(n) {
+      return r2(n).toFixed(2).replace('.', ',') + ' €';
     }
-    function moisActuel() { return dateAujourdhui().slice(0, 7); }
-    function defaultDateForMonth() {
-      return selectedMonth === moisActuel() ? dateAujourdhui() : (selectedMonth + '-01');
+    function inMonth(dateStr, ym) {
+      return String(dateStr || '').startsWith(ym);
     }
-    function syncDateInputsToMonth() {
-      const d = defaultDateForMonth();
-      ['revDate', 'vivresDate', 'sortiesDate'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = d;
-      });
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = s == null ? '' : String(s);
+      return d.innerHTML;
     }
-    function formatDate(d) {
-      if (!d) return '—';
-      const p = String(d).split('-');
-      return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d;
+    function isBudgetCat(cat) {
+      return BUDGET_CATS.includes(cat);
     }
-    function formatMoisLabel(ym) {
-      if (!ym) return 'mois';
-      const [y, m] = ym.split('-');
-      const noms = ['Jan', 'Fev', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aout', 'Sep', 'Oct', 'Nov', 'Dec'];
-      return (noms[parseInt(m, 10) - 1] || m) + ' ' + y;
+    function inferCat(nom) {
+      const n = (nom || '').toLowerCase();
+      if (n.includes('loyer')) return 'Loyer';
+      if (n.includes('téléphon') || n.includes('telephon') || n.includes('phone') || n.includes('mobile')) return 'Frais téléphonique';
+      if (n.includes('assurance') || n.includes('assur')) return 'Assurance';
+      if (n.includes('habit') || n.includes('vêtement') || n.includes('vetement')) return 'Habillement';
+      if (n.includes('ménage') || n.includes('menage') || n.includes('entretien')) return 'Ménage';
+      if (n.includes('nourriture') || n.includes('course') || n.includes('aliment') || n.includes('repas')) return 'Nourriture';
+      if (n.includes('urgence') || n.includes('imprévu') || n.includes('imprevu')) return 'Urgence';
+      return 'Loyer';
     }
-    function estDansMois(dateStr, ym) { return String(dateStr || '').startsWith(ym); }
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str == null ? '' : String(str);
-      return div.innerHTML;
-    }
-    function escapeAttr(str) {
-      return escapeHTML(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-    function showError(msg) {
-      const b = document.getElementById('fbErrorBanner');
-      if (!b) return;
-      b.textContent = 'Erreur synchronisation : ' + msg;
-      b.classList.add('error-banner--visible');
-      console.error('[Firebase]', msg);
-    }
-    function clearError() {
-      const b = document.getElementById('fbErrorBanner');
-      if (b) b.classList.remove('error-banner--visible');
-    }
-    async function safeWrite(fn) {
-      if (!user) return alert('Veuillez vous connecter.');
-      try {
-        clearError();
-        await fn();
-      } catch (err) {
-        showError(err.message || String(err));
-        alert('Erreur enregistrement : ' + (err.message || err));
-      }
+    function getCat(f) { return f.categorie || inferCat(f.nom); }
+
+    function toast(msg) {
+      // Simple toast via small overlay
+      const el = document.createElement('div');
+      el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 24px;border-radius:10px;font-weight:600;z-index:9999;box-shadow:var(--shadow-lg);font-size:0.9rem;';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
     }
 
-    // Menu outils mobile
-    window.toggleMobileMenu = () => {
-      const menu = document.getElementById('headerActions');
-      const btn = document.getElementById('mobileToolsToggle');
-      const open = menu.classList.toggle('header__actions--open');
-      btn.textContent = open ? '✕ Fermer' : '☰ Outils';
-    };
-
-    // Modale universelle
-    function ouvrirModal(title, bodyHtml, onSave) {
-      document.getElementById('editModalTitle').textContent = title;
-      document.getElementById('editModalBody').innerHTML = bodyHtml;
-      modalSaveHandler = onSave;
-      document.getElementById('editModal').classList.add('modal-overlay--visible');
+    // ============================================================
+    // CALCULS
+    // ============================================================
+    function getRevenusMois(ym) {
+      return S.revenus.filter(r => inMonth(r.date, ym));
     }
-    window.fermerModal = () => {
-      document.getElementById('editModal').classList.remove('modal-overlay--visible');
-      modalSaveHandler = null;
-    };
-    window.sauvegarderModal = async () => {
-      if (!modalSaveHandler) return;
-      const ok = await modalSaveHandler();
-      if (ok !== false) window.fermerModal();
-    };
-
-    // Classification depenses
-    function getBucketDepense(d) {
-      if (d.bucket) return d.bucket;
-      const cat = (d.categorie || '').toLowerCase();
-      if (cat.includes('vivre') || cat.includes('alim') || cat.includes('course') || cat.includes('hyg') || cat.includes('menag')) return 'vivres';
-      if (cat.includes('sorti') || cat.includes('imprev') || cat.includes('loisir') || cat.includes('resto') || cat.includes('ami')) return 'sorties';
-      return 'autre';
+    function getTotalRevenusMois(ym) {
+      return r2(getRevenusMois(ym).reduce((s,r) => s + toNum(r.montant), 0));
     }
-    function labelCategoriePourBucket(bucket) {
-      if (bucket === 'vivres') return 'Vivres & Consommables';
-      if (bucket === 'sorties') return 'Sorties & Imprevus';
-      if (bucket === 'fixe') return 'Depenses fixes';
-      if (bucket === 'cagnotte') return 'Cagnotte / Wish List';
-      return 'Autre';
-    }
-
-    // Plafonds mensuels (repartent a 0 chaque nouveau mois)
-    function getPlafondMois(bucket, ym) {
-      const m = plafondsParMois && plafondsParMois[ym];
-      if (!m || m[bucket] == null) return 0;
-      return round2(toNum(m[bucket]));
-    }
-
-    // Calculs strictement synchronises avec les onglets visibles (zero depense fantome)
-    function getRevenusMoisList(ym) { return revenus.filter(r => estDansMois(r.date, ym)); }
-    function getTotalRevenusMois(ym) { return round2(getRevenusMoisList(ym).reduce((s, r) => s + toNum(r.montant), 0)); }
-
-    function isFixePaye(f, ym) {
-      return !!(f.paiements && f.paiements[ym]);
-    }
-    function isFixeHorsSolde(f, ym) {
-      return !!(f.paiements && f.paiements[ym] === HORS_SOLDE_VAL);
-    }
-    function getLinkedDepenseForFixe(f, ym) {
-      const depKey = f.paiements && f.paiements[ym];
-      if (!depKey || depKey === HORS_SOLDE_VAL) return null;
-      return depenses.find(d => d._firebaseKey === depKey) || null;
-    }
-    function getMontantFixePayeMois(f, ym) {
-      const linked = getLinkedDepenseForFixe(f, ym);
-      return linked ? toNum(linked.montant) : toNum(f.montant);
-    }
-    function getFixesRestantsMois(ym) {
-      return round2(depensesFixes.filter(f => !isFixePaye(f, ym)).reduce((s, f) => s + toNum(f.montant), 0));
-    }
-    function getDepFixesSurSoldeMois(ym) {
-      return round2(
-        depensesFixes
-          .filter(f => isFixePaye(f, ym) && !isFixeHorsSolde(f, ym))
-          .reduce((s, f) => s + getMontantFixePayeMois(f, ym), 0)
-      );
-    }
-    function getDepensesBucketMois(bucket, ym) {
-      return depenses.filter(d => getBucketDepense(d) === bucket && estDansMois(d.date, ym));
-    }
-    function getDepPlafondsMois(ym) {
-      const v = getDepensesBucketMois('vivres', ym).reduce((s, d) => s + toNum(d.montant), 0);
-      const so = getDepensesBucketMois('sorties', ym).reduce((s, d) => s + toNum(d.montant), 0);
-      return round2(v + so);
-    }
-    function getDepCagnottesAcheteesMois(ym) {
-      return round2(
-        cagnottes
-          .filter(c => c.achete && estDansMois(c.dateAchat, ym))
-          .reduce((s, c) => {
-            const linked = c.depenseKey ? depenses.find(d => d._firebaseKey === c.depenseKey) : null;
-            return s + (linked ? toNum(linked.montant) : toNum(c.prixReel != null ? c.prixReel : c.montantDepose));
-          }, 0)
-      );
+    function getDepensesMois(ym) {
+      return S.depenses.filter(d => inMonth(d.date, ym));
     }
     function getTotalDepensesMois(ym) {
-      return round2(
-        getDepFixesSurSoldeMois(ym) +
-        getDepPlafondsMois(ym) +
-        getDepCagnottesAcheteesMois(ym)
-      );
+      return r2(getDepensesMois(ym).reduce((s,d) => s + toNum(d.montant), 0));
     }
-    function getSoldeMois(ym) { return round2(getTotalRevenusMois(ym) - getTotalDepensesMois(ym)); }
+    function getSoldeMois(ym) {
+      return r2(getTotalRevenusMois(ym) - getTotalDepensesMois(ym));
+    }
+    function isFixePaid(f, ym) {
+      return !!(f.paiements && f.paiements[ym]);
+    }
+    function getTotalFixesImpayes(ym) {
+      return r2(S.fixes
+        .filter(f => !isBudgetCat(getCat(f)) && !isFixePaid(f, ym))
+        .reduce((s,f) => s + toNum(f.montant), 0));
+    }
+    function getTotalFixesMois(ym) {
+      return r2(S.fixes.reduce((s,f) => s + toNum(f.montant), 0));
+    }
+    function getValeurActuelle(f, ym) {
+      if (!isBudgetCat(getCat(f))) return toNum(f.montant);
+      const map = f.valeurActuelleParMois || {};
+      if (map[ym] != null) return toNum(map[ym]);
+      return toNum(f.montant);
+    }
+    function getTotalEconomiesLT() {
+      return r2(S.depenses
+        .filter(d => d.bucket === 'epargneLT')
+        .reduce((s,d) => s + toNum(d.montant), 0));
+    }
+    function getDisponibleAchats(ym) {
+      return r2(getSoldeMois(ym) - getTotalFixesImpayes(ym));
+    }
+    function getDepensesCatMois(ym, cat) {
+      return S.depenses.filter(d => d.categorie === cat && inMonth(d.date, ym));
+    }
+    function getTotalDettes() {
+      const tot = S.prets.reduce((s,p) => s + toNum(p.montantTotal), 0);
+      const remb = S.prets.reduce((s,p) => s + toNum(p.montantRembourse), 0);
+      return r2(Math.max(0, tot - remb));
+    }
 
-    function getDepotCagnotteMois(c, ym) {
-      if (!c.depotsParMois || c.depotsParMois[ym] == null) return 0;
-      return round2(toNum(c.depotsParMois[ym]));
-    }
-    function getTotalDepotsCagnottesMois(ym) {
-      return round2(cagnottes.filter(c => !c.achete).reduce((s, c) => s + getDepotCagnotteMois(c, ym), 0));
-    }
-    function getTotalCagnottesCumuleActives() {
-      return round2(cagnottes.filter(c => !c.achete).reduce((s, c) => s + toNum(c.montantDepose), 0));
-    }
-    function getTotalWishListActif() {
-      return round2(cagnottes.filter(c => !c.achete && c.type === 'wishlist').reduce((s, c) => s + toNum(c.objectif), 0));
-    }
-    function getRestantAFinancerWishList() {
-      return round2(cagnottes.filter(c => !c.achete && c.type === 'wishlist').reduce((s, c) => s + Math.max(0, toNum(c.objectif) - toNum(c.montantDepose)), 0));
-    }
-    function getResteLibreMois(ym) {
-      return round2(getSoldeMois(ym) - getFixesRestantsMois(ym) - getTotalDepotsCagnottesMois(ym));
-    }
-    function getResteLibreSiToutWishAchete(ym) {
-      return round2(getResteLibreMois(ym) - getRestantAFinancerWishList());
-    }
-
-    // Auth
-    function stopRealtimeListeners() {
-      [refRevenus, refDepenses, refFixes, refCagnottes, refInventaire, refCourses, refPrets, refPlafondsParMois, refTheme].forEach(r => r.off());
-      listenersStarted = false;
+    // ============================================================
+    // AUTH
+    // ============================================================
+    function stopListeners() {
+      Object.values(refs).forEach(r => r.off());
+      S.listening = false;
     }
 
     function updateAuthUI() {
-      const loginScreen = document.getElementById('loginScreen');
-      const appContent = document.getElementById('appContent');
-      if (user) {
-        loginScreen.classList.add('login-screen--hidden');
-        appContent.classList.add('app-container--visible');
-        if (!listenersStarted) {
-          startRealtimeListeners();
-          listenersStarted = true;
+      const login = document.getElementById('loginScreen');
+      const app = document.getElementById('appContent');
+      if (S.user) {
+        login.classList.add('hidden');
+        app.classList.add('visible');
+        if (!S.listening) {
+          startListeners();
+          S.listening = true;
         }
       } else {
-        stopRealtimeListeners();
-        loginScreen.classList.remove('login-screen--hidden');
-        appContent.classList.remove('app-container--visible');
-        revenus = []; depenses = []; depensesFixes = []; cagnottes = []; inventaire = []; courses = []; prets = []; plafondsParMois = {};
+        stopListeners();
+        login.classList.remove('hidden');
+        app.classList.remove('visible');
+        S.revenus = []; S.depenses = []; S.fixes = []; S.prets = [];
         updateAll();
       }
     }
 
-    window.authentifier = async function() {
+    window.authentifier = async () => {
       const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const errorEl = document.getElementById('loginError');
-      errorEl.style.display = 'none';
-      if (!email || !password) {
-        errorEl.textContent = 'Veuillez remplir tous les champs.';
-        errorEl.style.display = 'block';
+      const pwd = document.getElementById('loginPassword').value;
+      const err = document.getElementById('loginError');
+      err.classList.remove('show');
+      if (!email || !pwd) {
+        err.textContent = 'Veuillez remplir tous les champs.';
+        err.classList.add('show');
         return;
       }
       try {
-        await auth.signInWithEmailAndPassword(email, password);
+        await auth.signInWithEmailAndPassword(email, pwd);
         document.getElementById('loginPassword').value = '';
-      } catch (err) {
-        errorEl.textContent = 'Identifiants invalides.';
-        errorEl.style.display = 'block';
+      } catch (e) {
+        err.textContent = 'Identifiants invalides.';
+        err.classList.add('show');
       }
     };
 
-    window.seDeconnecter = async () => { await auth.signOut(); };
-    auth.onAuthStateChanged(u => { user = u; updateAuthUI(); });
+    window.seDeconnecter = () => auth.signOut();
+    auth.onAuthStateChanged(u => { S.user = u; updateAuthUI(); });
 
-    // Listeners temps reel
+    // ============================================================
+    // LISTENERS
+    // ============================================================
     function mapSnap(snap) {
-      const val = snap.val();
-      if (!val) return [];
-      return Object.entries(val).map(([key, item]) => ({ ...item, _firebaseKey: key }));
+      const v = snap.val();
+      if (!v) return [];
+      return Object.entries(v).map(([k, item]) => ({ ...item, _key: k }));
     }
-
-    function onReadErr(err) { showError(err.message || String(err)); }
-
-    function startRealtimeListeners() {
-      refRevenus.on('value', s => { revenus = mapSnap(s).sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))); clearError(); updateAll(); }, onReadErr);
-      refDepenses.on('value', s => { depenses = mapSnap(s).sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))); clearError(); updateAll(); }, onReadErr);
-      refFixes.on('value', s => { depensesFixes = mapSnap(s); updateAll(); }, onReadErr);
-      refCagnottes.on('value', s => { cagnottes = mapSnap(s); updateAll(); }, onReadErr);
-      refInventaire.on('value', s => { inventaire = mapSnap(s); updateAll(); }, onReadErr);
-      refCourses.on('value', s => { courses = mapSnap(s); updateAll(); }, onReadErr);
-      refPrets.on('value', s => { prets = mapSnap(s); updateAll(); }, onReadErr);
-      refPlafondsParMois.on('value', s => { plafondsParMois = s.val() || {}; updateAll(); }, onReadErr);
-      refTheme.on('value', s => {
+    function startListeners() {
+      refs.revenus.on('value', s => {
+        S.revenus = mapSnap(s).sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')));
+        updateAll();
+      });
+      refs.depenses.on('value', s => {
+        S.depenses = mapSnap(s).sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')));
+        updateAll();
+      });
+      refs.fixes.on('value', s => {
+        S.fixes = mapSnap(s);
+        updateAll();
+      });
+      refs.prets.on('value', s => {
+        S.prets = mapSnap(s);
+        updateAll();
+      });
+      refs.theme.on('value', s => {
         const v = s.val();
-        if (v) { currentTheme = v; applyTheme(); }
-      }, onReadErr);
+        if (v === 'dark' || v === 'light') { S.theme = v; applyTheme(); }
+      });
     }
+
+    // ============================================================
+    // NAV
+    // ============================================================
+    window.switchTab = (tab) => {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      const btn = document.querySelector(`.nav-tab[data-tab="${tab}"]`);
+      if (btn) {
+        btn.classList.add('active');
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     window.changerMois = (ym) => {
       if (!ym) return;
-      selectedMonth = ym;
-      syncDateInputsToMonth();
+      S.month = ym;
       updateAll();
     };
 
-    // Rendu Dashboard
-    function updateDashboard() {
-      const labelMois = formatMoisLabel(selectedMonth);
-      document.querySelectorAll('.lbl-mois').forEach(el => el.textContent = labelMois);
-
-      const revListMois = getRevenusMoisList(selectedMonth);
-      const revMois = getTotalRevenusMois(selectedMonth);
-      const depFixesSurSolde = getDepFixesSurSoldeMois(selectedMonth);
-      const depPlafondsMois = getDepPlafondsMois(selectedMonth);
-      const depWishMois = getDepCagnottesAcheteesMois(selectedMonth);
-      const depMois = getTotalDepensesMois(selectedMonth);
-      const soldeMois = getSoldeMois(selectedMonth);
-      const fixesRest = getFixesRestantsMois(selectedMonth);
-      const depCagMois = getTotalDepotsCagnottesMois(selectedMonth);
-      const libreMois = getResteLibreMois(selectedMonth);
-
-      const totWish = getTotalWishListActif();
-      const resteSiWish = getResteLibreSiToutWishAchete(selectedMonth);
-
-      const totPret = prets.reduce((s, p) => s + toNum(p.montantTotal), 0);
-      const totRemb = prets.reduce((s, p) => s + toNum(p.montantRembourse), 0);
-
-      const soldeEl = document.getElementById('cardSolde');
-      soldeEl.textContent = formatMontant(soldeMois);
-      soldeEl.classList.toggle('card__amount--negative', soldeMois < 0);
-
-      const libreEl = document.getElementById('cardLibre');
-      libreEl.textContent = formatMontant(libreMois);
-      libreEl.classList.toggle('card__amount--negative', libreMois < 0);
-      document.getElementById('cardLibreSub').textContent =
-        'Fixes : ' + formatMontant(fixesRest) + ' | Cagnottes (mois) : ' + formatMontant(depCagMois);
-
-      document.getElementById('cardWishList').textContent = formatMontant(totWish);
-      const wishResteEl = document.getElementById('cardWishResteLibre');
-      wishResteEl.textContent = formatMontant(resteSiWish);
-      wishResteEl.style.color = resteSiWish < 0 ? 'var(--color-dette)' : 'var(--color-revenu)';
-
-      document.getElementById('cardRevenusMois').textContent = formatMontant(revMois);
-      document.getElementById('cardRevenusSub').textContent =
-        revListMois.length + (revListMois.length > 1 ? ' entrees ce mois' : ' entree ce mois');
-
-      document.getElementById('cardDepensesMois').textContent = formatMontant(depMois);
-      let depSub = 'Fixes : ' + formatMontant(depFixesSurSolde) + ' | Plafonds : ' + formatMontant(depPlafondsMois);
-      if (depWishMois > 0) depSub += ' | Wish : ' + formatMontant(depWishMois);
-      document.getElementById('cardDepensesSub').textContent = depSub;
-
-      document.getElementById('cardDettes').textContent = formatMontant(Math.max(0, totPret - totRemb));
+    // ============================================================
+    // THEME
+    // ============================================================
+    function applyTheme() {
+      document.body.setAttribute('data-theme', S.theme);
+      document.getElementById('themeBtn').textContent = S.theme === 'dark' ? '☀' : '☾';
+      document.getElementById('metaThemeColor').setAttribute('content', S.theme === 'dark' ? '#0d1410' : '#107C41');
     }
-
-    // 1. Rendu Revenus
-    function renderRevenus() {
-      const periode = document.getElementById('filtreRevenuPeriode').value;
-      const cat = document.getElementById('filtreRevenuCat').value;
-      let list = [...revenus];
-      if (periode === 'mois') list = list.filter(r => estDansMois(r.date, selectedMonth));
-      if (cat) list = list.filter(r => (r.categorie || '') === cat);
-
-      const totalFiltre = round2(list.reduce((s, r) => s + toNum(r.montant), 0));
-      document.getElementById('revTotalFiltre').textContent = formatMontant(totalFiltre);
-
-      const tbody = document.getElementById('tableRevenus');
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="5"><span class="empty-state">Aucun revenu sur cette selection.</span></td></tr>';
-        return;
+    window.toggleTheme = async () => {
+      S.theme = S.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      if (S.user) {
+        try { await refs.theme.set(S.theme); } catch (e) {}
       }
-      tbody.innerHTML = list.map(r => {
-        const badgeCls = r.categorie === 'Solde bancaire' ? 'badge--info' : 'badge--ok';
-        return `
-          <tr>
-            <td data-label="Date">${formatDate(r.date)}</td>
-            <td data-label="Description"><strong>${escapeHTML(r.description)}</strong></td>
-            <td data-label="Categorie"><span class="badge ${badgeCls}">${escapeHTML(r.categorie || 'Autre')}</span></td>
-            <td data-label="Montant" class="amount-cell">${formatMontant(r.montant)}</td>
-            <td data-label="Actions" class="actions-cell">
-              <button class="btn btn--sm" title="Modifier" onclick="modifierRevenu('${r._firebaseKey}')">✎</button>
-              <button class="btn btn--sm btn--danger" title="Supprimer" onclick="supprimerRevenu('${r._firebaseKey}')">×</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // 2. Rendu Depenses Fixes (Option A : Paye normal OU Hors solde)
-    function renderFixes() {
-      const paye = round2(depensesFixes.filter(f => isFixePaye(f, selectedMonth)).reduce((s, f) => s + getMontantFixePayeMois(f, selectedMonth), 0));
-      const restant = getFixesRestantsMois(selectedMonth);
-      const total = round2(paye + restant);
-
-      document.getElementById('fixeTotalMois').textContent = formatMontant(total);
-      document.getElementById('fixePayeMois').textContent = formatMontant(paye);
-      document.getElementById('fixeRestantMois').textContent = formatMontant(restant);
-      document.getElementById('btnPrefillFixes').style.display = depensesFixes.length === 0 ? 'inline-flex' : 'none';
-
-      const tbody = document.getElementById('tableFixes');
-      if (depensesFixes.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="5"><span class="empty-state">Aucune charge fixe. Cliquez sur "Pre-remplir mes 7 charges" ou ajoutez-en une ci-dessus.</span></td></tr>';
-        return;
-      }
-
-      const sorted = [...depensesFixes].sort((a, b) => (parseInt(a.jour, 10) || 99) - (parseInt(b.jour, 10) || 99) || String(a.nom || '').localeCompare(String(b.nom || '')));
-      tbody.innerHTML = sorted.map(f => {
-        const checked = isFixePaye(f, selectedMonth);
-        const horsSolde = isFixeHorsSolde(f, selectedMonth);
-        const montantAffiche = checked ? getMontantFixePayeMois(f, selectedMonth) : toNum(f.montant);
-        const badgeHtml = horsSolde
-          ? '<span class="badge badge--info">Hors solde</span>'
-          : (checked ? '<span class="badge badge--ok">Paye</span>' : '<span class="badge badge--warn">A payer</span>');
-        return `
-          <tr class="${checked ? 'row-done' : ''}">
-            <td data-label="Statut" class="no-strike">
-              <label style="cursor:pointer;display:inline-flex;align-items:center;gap:0.45rem;">
-                <input type="checkbox" class="check-box" ${checked ? 'checked' : ''} onchange="basculerPayeFixe('${f._firebaseKey}', this.checked)" />
-                ${badgeHtml}
-              </label>
-            </td>
-            <td data-label="Charge fixe"><strong>${escapeHTML(f.nom)}</strong></td>
-            <td data-label="Echeance">${f.jour ? 'Le ' + escapeHTML(f.jour) + ' du mois' : '—'}</td>
-            <td data-label="Montant" class="amount-cell">${formatMontant(montantAffiche)}</td>
-            <td data-label="Actions" class="actions-cell">
-              ${!horsSolde ? `<button class="btn btn--sm btn--info" title="Deja paye : marquer regle sans deduire du solde" onclick="marquerHorsSoldeFixe('${f._firebaseKey}')">Hors solde</button>` : ''}
-              <button class="btn btn--sm" title="Modifier" onclick="modifierChargeFixe('${f._firebaseKey}')">✎</button>
-              <button class="btn btn--sm btn--danger" title="Supprimer" onclick="supprimerChargeFixe('${f._firebaseKey}')">×</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // 3. Rendu Depenses a plafond + Inventaire + Courses
-    function renderPlafondBlock(bucket, prefix) {
-      const list = getDepensesBucketMois(bucket, selectedMonth);
-      const totalDep = round2(list.reduce((s, d) => s + toNum(d.montant), 0));
-      const max = getPlafondMois(bucket, selectedMonth);
-      const reste = round2(max - totalDep);
-      const pctReel = max > 0 ? Math.round((totalDep / max) * 100) : (totalDep > 0 ? 100 : 0);
-      const pctBar = Math.min(100, pctReel);
-
-      document.getElementById(prefix + 'Depense').textContent = formatMontant(totalDep);
-      document.getElementById(prefix + 'Plafond').textContent = formatMontant(max);
-      document.getElementById(prefix + 'Pct').textContent = pctReel + '%';
-
-      const bar = document.getElementById(prefix + 'Bar');
-      bar.style.width = pctBar + '%';
-      bar.className = 'progress-bar__fill ' + (reste < 0 ? '' : (pctReel >= 80 ? 'progress-bar__fill--warn' : 'progress-bar__fill--ok'));
-
-      const badge = document.getElementById(prefix + 'ResteBadge');
-      if (max === 0 && totalDep === 0) {
-        badge.textContent = 'A definir';
-        badge.className = 'badge badge--info';
-      } else if (reste >= 0) {
-        badge.textContent = 'Reste ' + formatMontant(reste);
-        badge.className = 'badge ' + (pctReel >= 80 ? 'badge--warn' : 'badge--ok');
-      } else {
-        badge.textContent = 'Depasse de ' + formatMontant(Math.abs(reste));
-        badge.className = 'badge badge--danger';
-      }
-
-      const tbody = document.getElementById('table' + prefix.charAt(0).toUpperCase() + prefix.slice(1));
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="4"><span class="empty-state">Aucune depense ce mois.</span></td></tr>';
-      } else {
-        tbody.innerHTML = list.map(d => `
-          <tr>
-            <td data-label="Date">${formatDate(d.date)}</td>
-            <td data-label="Description"><strong>${escapeHTML(d.description)}</strong></td>
-            <td data-label="Montant" class="amount-cell">${formatMontant(d.montant)}</td>
-            <td data-label="Actions" class="actions-cell">
-              <button class="btn btn--sm" title="Modifier" onclick="modifierDepense('${d._firebaseKey}')">✎</button>
-              <button class="btn btn--sm btn--danger" title="Supprimer" onclick="supprimerDepense('${d._firebaseKey}')">×</button>
-            </td>
-          </tr>
-        `).join('');
-      }
-    }
-
-    function renderInventaire() {
-      const fZone = document.getElementById('filtreInvZone').value;
-      const fStatut = document.getElementById('filtreInvStatut').value;
-      let items = [...inventaire];
-      if (fZone) items = items.filter(i => i.zone === fZone);
-      if (fStatut === 'alerte') items = items.filter(i => i.statut === 'bas' || i.statut === 'epuise');
-      else if (fStatut === 'ok') items = items.filter(i => i.statut === 'ok');
-
-      const order = { epuise: 1, bas: 2, ok: 3 };
-      items.sort((a,b) => (order[a.statut] || 3) - (order[b.statut] || 3) || String(a.nom || '').localeCompare(String(b.nom || '')));
-
-      const tbody = document.getElementById('tableInventaire');
-      if (items.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="4"><span class="empty-state">Inventaire vide.</span></td></tr>';
-        return;
-      }
-      const labels = { ok: 'En stock', bas: 'Bas', epuise: 'Epuise' };
-      const cls = { ok: 'badge--ok', bas: 'badge--warn', epuise: 'badge--danger' };
-      tbody.innerHTML = items.map(i => `
-        <tr>
-          <td data-label="Produit"><strong>${escapeHTML(i.nom)}</strong></td>
-          <td data-label="Zone"><span class="badge">${escapeHTML(i.zone || 'Placard')}</span></td>
-          <td data-label="Etat"><span class="badge badge--click ${cls[i.statut] || ''}" onclick="cyclerStatutInventaire('${i._firebaseKey}')">${labels[i.statut] || 'En stock'}</span></td>
-          <td data-label="Actions" class="actions-cell">
-            <button class="btn btn--sm" onclick="envoyerVersCourses('${i._firebaseKey}')">+ Courses</button>
-            <button class="btn btn--sm btn--danger" onclick="supprimerInventaire('${i._firebaseKey}')">×</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderCourses() {
-      const fHorizon = document.getElementById('filtreCourseHorizon').value;
-      let items = [...courses];
-      if (fHorizon) items = items.filter(c => c.horizon === fHorizon);
-      items.sort((a,b) => (!!a.coche === !!b.coche ? String(a.horizon || '').localeCompare(String(b.horizon || '')) : (a.coche ? 1 : -1)));
-
-      const tbody = document.getElementById('tableCourses');
-      if (items.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="4"><span class="empty-state">Liste de courses vide.</span></td></tr>';
-        return;
-      }
-      tbody.innerHTML = items.map(c => `
-        <tr class="${c.coche ? 'row-done' : ''}">
-          <td data-label="Achete" class="no-strike"><input type="checkbox" class="check-box" ${c.coche ? 'checked' : ''} onchange="basculerCourse('${c._firebaseKey}', this.checked)" /></td>
-          <td data-label="Article"><strong>${escapeHTML(c.nom)}</strong>${c.quantite ? ` <small class="muted">(${escapeHTML(c.quantite)})</small>` : ''}</td>
-          <td data-label="Besoin"><span class="badge ${c.horizon === 'semaine' ? 'badge--warn' : 'badge--info'}">${c.horizon === 'semaine' ? 'Semaine' : 'Mois'}</span></td>
-          <td data-label="Action" class="actions-cell"><button class="btn btn--sm btn--danger" onclick="supprimerCourse('${c._firebaseKey}')">×</button></td>
-        </tr>
-      `).join('');
-    }
-
-    // 4. Rendu Cagnottes
-    function renderCagnottes() {
-      const libre = getResteLibreMois(selectedMonth);
-      const depMois = getTotalDepotsCagnottesMois(selectedMonth);
-      const totDepose = getTotalCagnottesCumuleActives();
-      const restantWish = getRestantAFinancerWishList();
-
-      const libreEl = document.getElementById('cagResteLibre');
-      libreEl.textContent = formatMontant(libre);
-      libreEl.style.color = libre < 0 ? 'var(--color-dette)' : 'var(--color-revenu)';
-      document.getElementById('cagDeposeMois').textContent = formatMontant(depMois);
-      document.getElementById('cagTotalDepose').textContent = formatMontant(totDepose);
-      document.getElementById('cagObjectifRestant').textContent = formatMontant(restantWish);
-
-      const tbody = document.getElementById('tableCagnottes');
-      if (cagnottes.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="6"><span class="empty-state">Aucune cagnotte. Creez par exemple "Livret A" ou "iPad 9e gen".</span></td></tr>';
-        return;
-      }
-
-      const sorted = [...cagnottes].sort((a, b) => {
-        if (!!a.achete !== !!b.achete) return a.achete ? 1 : -1;
-        if (a.type !== b.type) return a.type === 'epargne' ? -1 : 1;
-        return String(a.nom || '').localeCompare(String(b.nom || ''));
-      });
-
-      tbody.innerHTML = sorted.map(c => {
-        const dep = round2(c.montantDepose);
-        const depCeMois = getDepotCagnotteMois(c, selectedMonth);
-        const obj = round2(c.objectif);
-        const pct = obj > 0 ? Math.min(100, Math.round((dep / obj) * 100)) : 100;
-        const atteint = obj > 0 && dep >= obj;
-
-        const progHTML = c.achete
-          ? `<span class="badge badge--ok">Achete le ${formatDate(c.dateAchat)} (${formatMontant(c.prixReel || dep)})</span>`
-          : (obj > 0
-              ? `<div class="progress-bar-wrap">
-                   <div class="progress-bar"><div class="progress-bar__fill ${atteint ? 'progress-bar__fill--ok' : 'progress-bar__fill--info'}" style="width:${pct}%;"></div></div>
-                   <span class="progress-text">${pct}%</span>
-                 </div>`
-              : `<span class="badge badge--cagnotte">Epargne libre</span>`);
-
-        return `
-          <tr class="${c.achete ? 'row-done' : ''}">
-            <td data-label="Cagnotte"><strong>${escapeHTML(c.nom)}</strong></td>
-            <td data-label="Type"><span class="badge ${c.type === 'epargne' ? 'badge--cagnotte' : 'badge--info'}">${c.type === 'epargne' ? 'Economies' : 'Wish List'}</span></td>
-            <td data-label="Depose" class="amount-cell">
-              <span>${formatMontant(dep)}${depCeMois > 0 && !c.achete ? `<br><small class="muted">+${formatMontant(depCeMois)} (${formatMoisLabel(selectedMonth)})</small>` : ''}</span>
-            </td>
-            <td data-label="Objectif" class="amount-cell">${obj > 0 ? formatMontant(obj) : 'Libre'}</td>
-            <td data-label="Progression" class="no-strike">${progHTML}</td>
-            <td data-label="Actions" class="actions-cell">
-              ${!c.achete ? `<button class="btn btn--sm btn--ok" onclick="mouvementCagnotte('${c._firebaseKey}', 1)">+ Deposer</button>` : ''}
-              ${!c.achete && dep > 0 ? `<button class="btn btn--sm" title="Retirer" onclick="mouvementCagnotte('${c._firebaseKey}', -1)">-</button>` : ''}
-              ${!c.achete && c.type === 'wishlist' ? `<button class="btn btn--sm btn--primary" onclick="acheterCagnotte('${c._firebaseKey}')">Acheter</button>` : ''}
-              <button class="btn btn--sm" title="Modifier" onclick="modifierCagnotte('${c._firebaseKey}')">✎</button>
-              <button class="btn btn--sm btn--danger" onclick="supprimerCagnotte('${c._firebaseKey}')">×</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // 5. Rendu Dettes (Global)
-    function renderPrets() {
-      const tbody = document.getElementById('tablePrets');
-      if (prets.length === 0) {
-        tbody.innerHTML = '<tr class="empty-row"><td colspan="6"><span class="empty-state">Aucun pret</span></td></tr>';
-      } else {
-        tbody.innerHTML = prets.map(p => {
-          const total = toNum(p.montantTotal);
-          const remb = toNum(p.montantRembourse);
-          const rest = Math.max(0, total - remb);
-          const pct = total > 0 ? Math.round((remb / total) * 100) : 0;
-          return `
-          <tr>
-            <td data-label="Motif"><strong>${escapeHTML(p.motif)}</strong></td>
-            <td data-label="Total" class="amount-cell">${formatMontant(total)}</td>
-            <td data-label="Rembourse" class="amount-cell"><span>${formatMontant(remb)} <button class="btn btn--sm" onclick="modifierRemboursementPret('${p._firebaseKey}')">✎</button></span></td>
-            <td data-label="Restant" class="amount-cell">${formatMontant(rest)}</td>
-            <td data-label="Progression"><div class="progress-bar-wrap"><div class="progress-bar"><div class="progress-bar__fill" style="width:${pct}%;"></div></div><span class="progress-text">${pct}%</span></div></td>
-            <td data-label="Action" class="actions-cell"><button class="btn btn--sm btn--danger" onclick="supprimerPret('${p._firebaseKey}')">×</button></td>
-          </tr>`;
-        }).join('');
-      }
-      const totalPret = prets.reduce((s, p) => s + toNum(p.montantTotal), 0);
-      const totalRemb = prets.reduce((s, p) => s + toNum(p.montantRembourse), 0);
-      const restGlobal = Math.max(0, totalPret - totalRemb);
-      const pourcentage = totalPret > 0 ? Math.round((totalRemb / totalPret) * 100) : 0;
-      document.getElementById('totalDu').textContent = formatMontant(totalPret);
-      document.getElementById('totalRembourse').textContent = formatMontant(totalRemb);
-      document.getElementById('totalRestant').textContent = formatMontant(restGlobal);
-      document.getElementById('barreGlobaleFill').style.width = pourcentage + '%';
-      document.getElementById('pourcentageGlobal').textContent = pourcentage + '%';
-    }
-
-    function updateAll() {
-      const fns = [
-        updateDashboard, renderRevenus, renderFixes,
-        () => renderPlafondBlock('vivres', 'vivres'),
-        () => renderPlafondBlock('sorties', 'sorties'),
-        renderInventaire, renderCourses,
-        renderCagnottes, renderPrets
-      ];
-      fns.forEach(fn => { try { fn(); } catch (e) { console.error('[Render]', e); } });
-    }
-
-    // === ACTIONS ===
-
-    // Revenus
-    window.ajouterRevenu = async () => {
-      const desc = document.getElementById('revDesc').value.trim();
-      const montant = toNum(document.getElementById('revMontant').value);
-      const categorie = document.getElementById('revCategorie').value;
-      const date = document.getElementById('revDate').value || defaultDateForMonth();
-      if (!desc || montant <= 0) return alert('Description et montant > 0 requis.');
-      await safeWrite(async () => {
-        await refRevenus.push({ description: desc, montant: round2(montant), categorie, date });
-        document.getElementById('revDesc').value = '';
-        document.getElementById('revMontant').value = '';
-        document.getElementById('revDate').value = defaultDateForMonth();
-      });
     };
 
-    window.modifierRevenu = (key) => {
-      const r = revenus.find(item => item._firebaseKey === key);
-      if (!r) return;
-      const baseCats = ['Salaires', 'Aides', 'Cadeaux', 'Solde bancaire'];
-      if (r.categorie && !baseCats.includes(r.categorie)) baseCats.push(r.categorie);
-      const opts = baseCats.map(c => `<option value="${escapeAttr(c)}" ${c === r.categorie ? 'selected' : ''}>${escapeHTML(c)}</option>`).join('');
-      ouvrirModal('Modifier ce revenu', `
-        <div class="form-group"><label>Description</label><input type="text" class="input" id="editRevDesc" value="${escapeAttr(r.description)}" /></div>
-        <div class="form-group"><label>Montant (€)</label><input type="number" class="input" id="editRevMontant" step="any" min="0" inputmode="decimal" value="${toNum(r.montant)}" /></div>
-        <div class="form-group"><label>Categorie</label><select class="select" id="editRevCat">${opts}</select></div>
-        <div class="form-group"><label>Date</label><input type="date" class="input" id="editRevDate" value="${escapeAttr(r.date || defaultDateForMonth())}" /></div>
-      `, async () => {
-        const description = document.getElementById('editRevDesc').value.trim();
-        const montant = toNum(document.getElementById('editRevMontant').value);
-        const categorie = document.getElementById('editRevCat').value;
-        const date = document.getElementById('editRevDate').value || defaultDateForMonth();
-        if (!description || montant < 0) { alert('Description et montant >= 0 requis.'); return false; }
-        await safeWrite(() => refRevenus.child(key).update({ description, montant: round2(montant), categorie, date }));
-      });
+    // ============================================================
+    // MODAL
+    // ============================================================
+    window.openModal = (title, bodyHtml, onSave) => {
+      document.getElementById('editModalTitle').textContent = title;
+      document.getElementById('editModalBody').innerHTML = bodyHtml;
+      S.modalSave = onSave;
+      document.getElementById('editModal').classList.add('show');
+    };
+    window.closeModal = () => {
+      document.getElementById('editModal').classList.remove('show');
+      S.modalSave = null;
+    };
+    window.saveModal = async () => {
+      if (!S.modalSave) return;
+      const ok = await S.modalSave();
+      if (ok !== false) closeModal();
+    };
+
+    // ============================================================
+    // UPDATE ALL
+    // ============================================================
+    function updateAll() {
+      try { renderDashboard(); } catch(e) { console.error(e); }
+      try { renderRevenus(); } catch(e) { console.error(e); }
+      try { renderFixes(); } catch(e) { console.error(e); }
+      try { renderVariables(); } catch(e) { console.error(e); }
+      try { renderDettes(); } catch(e) { console.error(e); }
+    }
+
+    // ============================================================
+    // DASHBOARD
+    // ============================================================
+    function renderDashboard() {
+      const solde = getSoldeMois(S.month);
+      const fixes = getTotalFixesImpayes(S.month);
+      const eco = getTotalEconomiesLT();
+      const dispo = getDisponibleAchats(S.month);
+
+      document.getElementById('dashSolde').textContent = fmt(solde);
+      document.getElementById('dashSolde').style.color = solde < 0 ? 'var(--danger)' : 'var(--primary)';
+      document.getElementById('dashFixes').textContent = fmt(fixes);
+      document.getElementById('dashEco').textContent = fmt(eco);
+      document.getElementById('dashDispo').textContent = fmt(dispo);
+      document.getElementById('dashDispo').style.color = dispo < 0 ? 'var(--danger)' : 'var(--cat-nourriture)';
+
+      // Nav cards subs
+      const revMois = getTotalRevenusMois(S.month);
+      const depMois = getTotalDepensesMois(S.month);
+      document.getElementById('navRevenusSub').textContent = fmt(revMois) + ' ce mois';
+      document.getElementById('navFixesSub').textContent = fmt(fixes) + ' restant';
+      document.getElementById('navVariablesSub').textContent = fmt(depMois) + ' ce mois';
+      document.getElementById('navDettesSub').textContent = fmt(getTotalDettes()) + ' restant';
+    }
+
+    // ============================================================
+    // REVENUS
+    // ============================================================
+    function renderRevenus() {
+      const list = getRevenusMois(S.month);
+      const tbody = document.getElementById('revenusList');
+      if (list.length === 0) {
+        tbody.innerHTML = `<div class="empty-state"><div class="empty-state-icon">💵</div>Aucun revenu enregistré ce mois.</div>`;
+      } else {
+        tbody.innerHTML = list.map(r => `
+          <div class="list-row">
+            <span class="badge" data-cat="${esc(r.categorie)}">${esc(r.categorie)}</span>
+            <span class="list-desc">${esc(r.description)}</span>
+            <span class="list-amount">${fmt(r.montant)}</span>
+            <div class="list-actions">
+              <button class="btn-icon danger" title="Supprimer" onclick="supprimerRevenu('${r._key}')">×</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Solde
+      const solde = getSoldeMois(S.month);
+      const rev = getTotalRevenusMois(S.month);
+      const dep = getTotalDepensesMois(S.month);
+      document.getElementById('soldeValue').textContent = fmt(solde);
+      document.getElementById('soldeDetail').textContent = `Revenus ${fmt(rev)} · Dépenses ${fmt(dep)}`;
+      const soldeCard = document.getElementById('soldeCard');
+      if (solde < 0) soldeCard.classList.add('negative');
+      else soldeCard.classList.remove('negative');
+    }
+
+    window.ajouterRevenu = async () => {
+      const cat = document.getElementById('revCat').value;
+      const desc = document.getElementById('revDesc').value.trim();
+      const montant = toNum(document.getElementById('revMontant').value);
+      if (!desc || montant <= 0) return toast('Description et montant > 0 requis');
+      try {
+        await refs.revenus.push({ description: desc, montant: r2(montant), categorie: cat, date: today() });
+        document.getElementById('revDesc').value = '';
+        document.getElementById('revMontant').value = '';
+        toast('Revenu ajouté');
+      } catch(e) { toast('Erreur: ' + e.message); }
     };
 
     window.supprimerRevenu = async (key) => {
       if (!confirm('Supprimer ce revenu ?')) return;
-      await safeWrite(() => refRevenus.child(key).remove());
+      try { await refs.revenus.child(key).remove(); toast('Revenu supprimé'); }
+      catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    // Depenses Fixes (nettoyage automatique des depenses liees)
-    async function supprimerDepensesLieesFixe(key, ymOnly) {
-      const f = depensesFixes.find(item => item._firebaseKey === key);
-      const keysToDelete = new Set();
-      if (f && f.paiements) {
-        if (ymOnly) {
-          const dk = f.paiements[ymOnly];
-          if (dk && typeof dk === 'string' && dk !== HORS_SOLDE_VAL) keysToDelete.add(dk);
-        } else {
-          Object.values(f.paiements).forEach(dk => {
-            if (dk && typeof dk === 'string' && dk !== HORS_SOLDE_VAL) keysToDelete.add(dk);
-          });
-        }
+    // ============================================================
+    // FIXES
+    // ============================================================
+    function renderFixes() {
+      const totalFixes = getTotalFixesMois(S.month);
+      const reste = getTotalFixesImpayes(S.month);
+      document.getElementById('fixesTotal').textContent = fmt(totalFixes);
+      document.getElementById('fixesReste').textContent = fmt(reste);
+
+      const tbody = document.getElementById('fixesList');
+      if (S.fixes.length === 0) {
+        tbody.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📋</div>Aucune charge fixe. Ajoutez-en une ci-dessus.</div>`;
+        return;
       }
-      depenses.forEach(d => {
-        if (d.fixeKey === key && (!ymOnly || estDansMois(d.date, ymOnly))) {
-          keysToDelete.add(d._firebaseKey);
-        }
+
+      const sorted = [...S.fixes].sort((a,b) => {
+        const ca = getCat(a), cb = getCat(b);
+        const order = ['Loyer','Frais téléphonique','Assurance','Habillement','Ménage','Nourriture','Urgence'];
+        return order.indexOf(ca) - order.indexOf(cb) || String(a.nom||'').localeCompare(String(b.nom||''));
       });
-      for (const dk of keysToDelete) {
-        await refDepenses.child(dk).remove();
-      }
+
+      tbody.innerHTML = sorted.map(f => {
+        const cat = getCat(f);
+        const budget = isBudgetCat(cat);
+        const paid = isFixePaid(f, S.month);
+        if (budget) {
+          const total = toNum(f.montant);
+          const actuel = getValeurActuelle(f, S.month);
+          const spent = r2(total - actuel);
+          const pct = total > 0 ? Math.min(100, Math.round((spent / total) * 100)) : 0;
+          const cls = pct >= 100 ? 'danger' : (pct >= 70 ? 'warn' : '');
+          return `
+            <div class="fix-row">
+              <div class="fix-body">
+                <div class="fix-header">
+                  <span class="badge" data-cat="${esc(cat)}">${esc(cat)}</span>
+                  <span class="fix-name">${esc(f.nom)}</span>
+                </div>
+                <div class="fix-amount-line">
+                  <span class="fix-amount">${fmt(total)}</span>
+                  <span>· reste ${fmt(actuel)}</span>
+                </div>
+                <div class="fix-budget-info">
+                  <div class="fix-progress"><div class="fix-progress-fill ${cls}" style="width:${pct}%"></div></div>
+                  <span class="fix-budget-text">${pct}% utilisé</span>
+                </div>
+              </div>
+              <div class="fix-actions">
+                <button class="btn btn-sm btn-primary" onclick="depenserBudget('${f._key}')">Dépenser</button>
+                <button class="btn-icon" title="Modifier" onclick="modifierFixe('${f._key}')">✎</button>
+                <button class="btn-icon danger" title="Supprimer" onclick="supprimerFixe('${f._key}')">×</button>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="fix-row ${paid ? 'paid' : ''}">
+              <input type="checkbox" class="fix-check" ${paid ? 'checked' : ''} onchange="togglePayeFixe('${f._key}', this.checked)" />
+              <div class="fix-body">
+                <div class="fix-header">
+                  <span class="badge" data-cat="${esc(cat)}">${esc(cat)}</span>
+                  <span class="fix-name">${esc(f.nom)}</span>
+                </div>
+                <div class="fix-amount-line">
+                  <span class="fix-amount">${fmt(f.montant)}</span>
+                  ${paid ? '<span style="color:var(--success);font-weight:600">· Payé</span>' : '<span>· À payer</span>'}
+                </div>
+              </div>
+              <div class="fix-actions">
+                <button class="btn-icon" title="Modifier" onclick="modifierFixe('${f._key}')">✎</button>
+                <button class="btn-icon danger" title="Supprimer" onclick="supprimerFixe('${f._key}')">×</button>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
     }
 
-    window.preremplirChargesFixes = async () => {
-      const defaults = [
-        'Loyer', 'Assurance habitation', 'Assurance trottinette',
-        'Frais telephoniques', 'Electricite', 'Remboursement pret bancaire', 'Abonnements'
-      ];
-      await safeWrite(async () => {
-        for (const nom of defaults) {
-          await refFixes.push({ nom, montant: 0, jour: '', paiements: {} });
-        }
-      });
-    };
-
-    window.ajouterChargeFixe = async () => {
-      const nom = document.getElementById('fixeNom').value.trim();
+    window.ajouterFixe = async () => {
+      const cat = document.getElementById('fixeCat').value;
+      const desc = document.getElementById('fixeDesc').value.trim();
       const montant = toNum(document.getElementById('fixeMontant').value);
-      const jour = document.getElementById('fixeJour').value.trim();
-      if (!nom || montant < 0) return alert('Nom et montant >= 0 requis.');
-      await safeWrite(async () => {
-        await refFixes.push({ nom, montant: round2(montant), jour, paiements: {} });
-        document.getElementById('fixeNom').value = '';
-        document.getElementById('fixeMontant').value = '';
-        document.getElementById('fixeJour').value = '';
-      });
-    };
-
-    window.modifierChargeFixe = (key) => {
-      const f = depensesFixes.find(item => item._firebaseKey === key);
-      if (!f) return;
-      const linked = getLinkedDepenseForFixe(f, selectedMonth);
-      const montantCourant = linked ? toNum(linked.montant) : toNum(f.montant);
-      ouvrirModal('Modifier la charge fixe', `
-        <div class="form-group"><label>Nom</label><input type="text" class="input" id="editFixeNom" value="${escapeAttr(f.nom)}" /></div>
-        <div class="form-group"><label>Montant mensuel (€)</label><input type="number" class="input" id="editFixeMontant" step="any" min="0" inputmode="decimal" value="${montantCourant}" /></div>
-        <div class="form-group"><label>Jour prelevement (1-31)</label><input type="number" class="input" id="editFixeJour" min="1" max="31" inputmode="numeric" value="${escapeAttr(f.jour || '')}" /></div>
-        ${linked ? `<p class="muted">Deja cochee payee pour ${formatMoisLabel(selectedMonth)} : la depense associee sera aussi mise a jour.</p>` : ''}
-      `, async () => {
-        const nom = document.getElementById('editFixeNom').value.trim();
-        const montant = toNum(document.getElementById('editFixeMontant').value);
-        const jour = document.getElementById('editFixeJour').value.trim();
-        if (!nom || montant < 0) { alert('Nom et montant >= 0 requis.'); return false; }
-        await safeWrite(async () => {
-          await refFixes.child(key).update({ nom, montant: round2(montant), jour });
-          if (linked) {
-            await refDepenses.child(linked._firebaseKey).update({
-              description: nom + ' (' + formatMoisLabel(selectedMonth) + ')',
-              montant: round2(montant)
-            });
-          }
+      if (!desc || montant <= 0) return toast('Description et montant > 0 requis');
+      try {
+        await refs.fixes.push({
+          nom: desc,
+          montant: r2(montant),
+          categorie: cat,
+          paiements: {},
+          valeurActuelleParMois: {}
         });
-      });
+        document.getElementById('fixeDesc').value = '';
+        document.getElementById('fixeMontant').value = '';
+        toast('Charge fixe ajoutée');
+      } catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    window.basculerPayeFixe = async (key, checked) => {
-      const f = depensesFixes.find(item => item._firebaseKey === key);
+    window.togglePayeFixe = async (key, checked) => {
+      const f = S.fixes.find(x => x._key === key);
       if (!f) return;
-
-      if (checked) {
-        if (isFixePaye(f, selectedMonth)) return;
-        let montantAPayer = round2(f.montant);
-        if (montantAPayer <= 0) {
-          const s = prompt(`Montant paye pour "${f.nom}" ce mois (€) :`);
-          if (s === null) { renderFixes(); return; }
-          const val = toNum(s);
-          if (val <= 0) { alert('Montant invalide.'); renderFixes(); return; }
-          montantAPayer = round2(val);
-          await safeWrite(() => refFixes.child(key).update({ montant: montantAPayer }));
-        }
-        await safeWrite(async () => {
-          await supprimerDepensesLieesFixe(key, selectedMonth);
-          const depRef = refDepenses.push();
+      try {
+        if (checked) {
+          // Créer une dépense liée
+          const depRef = refs.depenses.push();
           await depRef.set({
-            description: f.nom + ' (' + formatMoisLabel(selectedMonth) + ')',
-            montant: montantAPayer,
-            categorie: 'Depenses fixes',
+            description: f.nom + ' (' + S.month + ')',
+            montant: r2(f.montant),
+            categorie: 'Fixe',
             bucket: 'fixe',
             fixeKey: key,
-            date: defaultDateForMonth()
+            date: today()
           });
-          await refFixes.child(key).child('paiements').child(selectedMonth).set(depRef.key);
-        });
-      } else {
-        if (!confirm(`Remettre "${f.nom}" en "A payer" pour ${formatMoisLabel(selectedMonth)} ?`)) {
-          renderFixes();
-          return;
+          await refs.fixes.child(key).child('paiements').child(S.month).set(depRef.key);
+        } else {
+          // Supprimer la dépense liée
+          const depKey = f.paiements && f.paiements[S.month];
+          if (depKey) {
+            try { await refs.depenses.child(depKey).remove(); } catch(e) {}
+          }
+          await refs.fixes.child(key).child('paiements').child(S.month).remove();
         }
-        await safeWrite(async () => {
-          await supprimerDepensesLieesFixe(key, selectedMonth);
-          await refFixes.child(key).child('paiements').child(selectedMonth).remove();
-        });
-      }
+      } catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    window.marquerHorsSoldeFixe = async (key) => {
-      const f = depensesFixes.find(item => item._firebaseKey === key);
+    window.depenserBudget = async (key) => {
+      const f = S.fixes.find(x => x._key === key);
       if (!f) return;
-      await safeWrite(async () => {
-        await supprimerDepensesLieesFixe(key, selectedMonth);
-        await refFixes.child(key).child('paiements').child(selectedMonth).set(HORS_SOLDE_VAL);
-      });
-    };
-
-    window.supprimerChargeFixe = async (key) => {
-      if (!confirm('Supprimer cette charge fixe (et ses paiements associes) ?')) return;
-      await safeWrite(async () => {
-        await supprimerDepensesLieesFixe(key, null);
-        await refFixes.child(key).remove();
-      });
-    };
-
-    // Depenses a plafond (reinitialises chaque mois) & Edition depenses
-    window.modifierPlafond = async (bucket) => {
-      const nom = bucket === 'vivres' ? 'Vivres, Hygiene & Menage' : 'Sorties & Imprevus';
-      const actuel = getPlafondMois(bucket, selectedMonth);
-      const s = prompt(`Plafond de ${formatMoisLabel(selectedMonth)} pour "${nom}" (€) :`, actuel.toFixed(2));
+      const actuel = getValeurActuelle(f, S.month);
+      const s = prompt(`Dépense sur "${f.nom}"\nReste actuellement : ${fmt(actuel)}\n\nMontant à dépenser (€) :`);
       if (s === null) return;
-      const val = toNum(s);
-      if (val < 0) return alert('Montant invalide.');
-      await safeWrite(() => refPlafondsParMois.child(selectedMonth).child(bucket).set(round2(val)));
-    };
-
-    window.ajouterDepensePlafond = async (bucket) => {
-      const desc = document.getElementById(bucket + 'Desc').value.trim();
-      const montant = toNum(document.getElementById(bucket + 'Montant').value);
-      const date = document.getElementById(bucket + 'Date').value || defaultDateForMonth();
-      if (!desc || montant <= 0) return alert('Description et montant > 0 requis.');
-      const categorie = labelCategoriePourBucket(bucket);
-      await safeWrite(async () => {
-        await refDepenses.push({ description: desc, montant: round2(montant), categorie, bucket, date });
-        document.getElementById(bucket + 'Desc').value = '';
-        document.getElementById(bucket + 'Montant').value = '';
-        document.getElementById(bucket + 'Date').value = defaultDateForMonth();
-      });
-    };
-
-    window.modifierDepense = (key) => {
-      const d = depenses.find(item => item._firebaseKey === key);
-      if (!d) return;
-      const b = getBucketDepense(d);
-      ouvrirModal('Modifier cette depense', `
-        <div class="form-group"><label>Description</label><input type="text" class="input" id="editDepDesc" value="${escapeAttr(d.description)}" /></div>
-        <div class="form-group"><label>Montant (€)</label><input type="number" class="input" id="editDepMontant" step="any" min="0.01" inputmode="decimal" value="${toNum(d.montant)}" /></div>
-        <div class="form-group">
-          <label>Affectation</label>
-          <select class="select" id="editDepBucket">
-            <option value="vivres" ${b === 'vivres' ? 'selected' : ''}>Vivres, Hygiene &amp; Menage</option>
-            <option value="sorties" ${b === 'sorties' ? 'selected' : ''}>Sorties &amp; Imprevus</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Date</label><input type="date" class="input" id="editDepDate" value="${escapeAttr(d.date || defaultDateForMonth())}" /></div>
-      `, async () => {
-        const description = document.getElementById('editDepDesc').value.trim();
-        const montant = toNum(document.getElementById('editDepMontant').value);
-        const bucket = document.getElementById('editDepBucket').value;
-        const date = document.getElementById('editDepDate').value || defaultDateForMonth();
-        if (!description || montant <= 0) { alert('Description et montant > 0 requis.'); return false; }
-        await safeWrite(() => refDepenses.child(key).update({
-          description,
-          montant: round2(montant),
-          bucket,
-          categorie: labelCategoriePourBucket(bucket),
-          date
-        }));
-      });
-    };
-
-    window.supprimerDepense = async (key) => {
-      if (!confirm('Supprimer cette depense ?')) return;
-      await safeWrite(async () => {
-        await refDepenses.child(key).remove();
-        for (const f of depensesFixes) {
-          if (f.paiements) {
-            for (const [ym, depKey] of Object.entries(f.paiements)) {
-              if (depKey === key) {
-                await refFixes.child(f._firebaseKey).child('paiements').child(ym).remove();
-              }
-            }
-          }
-        }
-      });
-    };
-
-    // Inventaire & Courses
-    window.ajouterInventaire = async () => {
-      const nom = document.getElementById('invNom').value.trim();
-      const zone = document.getElementById('invZone').value;
-      const statut = document.getElementById('invStatut').value;
-      if (!nom) return alert('Nom du produit requis.');
-      await safeWrite(async () => {
-        await refInventaire.push({ nom, zone, statut });
-        document.getElementById('invNom').value = '';
-      });
-    };
-    window.cyclerStatutInventaire = async (key) => {
-      const item = inventaire.find(i => i._firebaseKey === key);
-      if (!item) return;
-      const next = item.statut === 'ok' ? 'bas' : (item.statut === 'bas' ? 'epuise' : 'ok');
-      await safeWrite(() => refInventaire.child(key).update({ statut: next }));
-    };
-    window.envoyerVersCourses = async (key) => {
-      const item = inventaire.find(i => i._firebaseKey === key);
-      if (!item) return;
-      if (courses.some(c => String(c.nom || '').toLowerCase() === String(item.nom || '').toLowerCase() && !c.coche)) {
-        return alert(`"${item.nom}" est deja dans la liste de courses.`);
+      const montant = toNum(s);
+      if (montant <= 0) return toast('Montant invalide');
+      if (montant > actuel) {
+        if (!confirm(`Le montant (${fmt(montant)}) dépasse le reste (${fmt(actuel)}). Continuer ?`)) return;
       }
-      const horizon = item.zone === 'Hygiene & Menage' ? 'mois' : 'semaine';
-      await safeWrite(() => refCourses.push({ nom: item.nom, quantite: '1', horizon, coche: false, inventaireKey: key }));
+      const nouveau = r2(Math.max(0, actuel - montant));
+      try {
+        // Créer la dépense
+        await refs.depenses.push({
+          description: f.nom + ' (dépense)',
+          montant: r2(montant),
+          categorie: getCat(f),
+          bucket: 'achatsMois',
+          fixeKey: key,
+          date: today()
+        });
+        // Mettre à jour la valeur actuelle du mois
+        await refs.fixes.child(key).child('valeurActuelleParMois').child(S.month).set(nouveau);
+        toast(`Dépense enregistrée : ${fmt(montant)}`);
+      } catch(e) { toast('Erreur: ' + e.message); }
     };
-    window.supprimerInventaire = async (key) => {
-      if (!confirm('Retirer ce produit ?')) return;
-      await safeWrite(() => refInventaire.child(key).remove());
-    };
-    window.ajouterCourse = async () => {
-      const nom = document.getElementById('courseNom').value.trim();
-      const quantite = document.getElementById('courseQte').value.trim();
-      const horizon = document.getElementById('courseHorizon').value;
-      if (!nom) return alert('Article requis.');
-      await safeWrite(async () => {
-        await refCourses.push({ nom, quantite, horizon, coche: false, inventaireKey: '' });
-        document.getElementById('courseNom').value = '';
-        document.getElementById('courseQte').value = '';
+
+    window.modifierFixe = (key) => {
+      const f = S.fixes.find(x => x._key === key);
+      if (!f) return;
+      const cat = getCat(f);
+      const opts = ['Loyer','Frais téléphonique','Assurance','Habillement','Ménage','Nourriture','Urgence']
+        .map(c => `<option value="${c}" ${c===cat?'selected':''}>${c}</option>`).join('');
+      openModal('Modifier la charge fixe', `
+        <div class="field">
+          <label>Catégorie</label>
+          <select id="editFixeCat">${opts}</select>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <input type="text" id="editFixeNom" value="${esc(f.nom)}" />
+        </div>
+        <div class="field">
+          <label>Montant (€)</label>
+          <input type="number" id="editFixeMontant" value="${toNum(f.montant)}" step="0.01" min="0" />
+        </div>
+      `, async () => {
+        const cat2 = document.getElementById('editFixeCat').value;
+        const nom2 = document.getElementById('editFixeNom').value.trim();
+        const montant2 = toNum(document.getElementById('editFixeMontant').value);
+        if (!nom2 || montant2 < 0) { toast('Valeurs invalides'); return false; }
+        try {
+          await refs.fixes.child(key).update({ nom: nom2, montant: r2(montant2), categorie: cat2 });
+          toast('Modifié');
+        } catch(e) { toast('Erreur: ' + e.message); return false; }
       });
     };
-    window.basculerCourse = async (key, checked) => {
-      await safeWrite(() => refCourses.child(key).update({ coche: checked }));
-    };
-    window.supprimerCourse = async (key) => {
-      await safeWrite(() => refCourses.child(key).remove());
-    };
-    window.validerCoursesCochees = async () => {
-      const coches = courses.filter(c => c.coche);
-      if (coches.length === 0) return alert('Cochez d\'abord les articles achetes.');
-      const depVivres = round2(getDepensesBucketMois('vivres', selectedMonth).reduce((s, d) => s + toNum(d.montant), 0));
-      const plafondVivres = getPlafondMois('vivres', selectedMonth);
-      const restePlafond = round2(plafondVivres - depVivres);
-      const infoPlafond = plafondVivres > 0 ? `Reste plafond Vivres (${formatMoisLabel(selectedMonth)}) : ${formatMontant(restePlafond)}` : `Plafond Vivres non defini pour ${formatMoisLabel(selectedMonth)}`;
-      const ticket = prompt(`${coches.length} article(s) remis "En stock".\n${infoPlafond}\n\nMontant du ticket de caisse (€) a ajouter au plafond Vivres ?\n(Laissez vide pour ne pas creer de depense)`);
-      if (ticket === null) return;
 
-      await safeWrite(async () => {
-        for (const c of coches) {
-          const invMatch = inventaire.find(i => i._firebaseKey === c.inventaireKey || String(i.nom || '').toLowerCase() === String(c.nom || '').toLowerCase());
-          if (invMatch) await refInventaire.child(invMatch._firebaseKey).update({ statut: 'ok' });
-          await refCourses.child(c._firebaseKey).remove();
-        }
-        if (ticket.trim() !== '') {
-          const val = toNum(ticket);
-          if (val > 0) {
-            await refDepenses.push({
-              description: 'Courses (' + coches.length + ' articles)',
-              montant: round2(val),
-              categorie: 'Vivres & Consommables',
-              bucket: 'vivres',
-              date: defaultDateForMonth()
-            });
+    window.supprimerFixe = async (key) => {
+      if (!confirm('Supprimer cette charge fixe ?')) return;
+      const f = S.fixes.find(x => x._key === key);
+      try {
+        // Supprimer les dépenses liées
+        if (f && f.paiements) {
+          for (const depKey of Object.values(f.paiements)) {
+            if (depKey) { try { await refs.depenses.child(depKey).remove(); } catch(e) {} }
           }
         }
-      });
+        // Supprimer les dépenses budget liées
+        const budgetDeps = S.depenses.filter(d => d.fixeKey === key);
+        for (const d of budgetDeps) {
+          try { await refs.depenses.child(d._key).remove(); } catch(e) {}
+        }
+        await refs.fixes.child(key).remove();
+        toast('Charge fixe supprimée');
+      } catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    // Cagnottes (cumulees + suivi des depots par mois + nettoyage automatique)
-    window.ajouterCagnotte = async () => {
-      const nom = document.getElementById('cagNom').value.trim();
-      const type = document.getElementById('cagType').value;
-      const objectif = toNum(document.getElementById('cagObjectif').value);
-      const init = toNum(document.getElementById('cagInit').value);
-      if (!nom) return alert('Nom requis.');
-      if (type === 'wishlist' && objectif <= 0) return alert('Indiquez un prix objectif > 0 pour une Wish List.');
-      await safeWrite(async () => {
-        await refCagnottes.push({
-          nom,
-          type,
-          objectif: round2(objectif),
-          montantDepose: round2(init),
-          depotsParMois: {},
-          achete: false,
-          dateAchat: ''
-        });
-        document.getElementById('cagNom').value = '';
-        document.getElementById('cagObjectif').value = '';
-        document.getElementById('cagInit').value = '0';
-      });
+    // ============================================================
+    // VARIABLES
+    // ============================================================
+    const BUCKET_BY_CAT = {
+      'Économie long terme': 'epargneLT',
+      'Économie court terme': 'epargneCT',
+      'Achats du mois': 'achatsMois'
     };
 
-    window.mouvementCagnotte = async (key, signe) => {
-      const c = cagnottes.find(item => item._firebaseKey === key);
-      if (!c) return;
-      const libre = getResteLibreMois(selectedMonth);
-      const depCeMois = getDepotCagnotteMois(c, selectedMonth);
-      const msg = signe > 0
-        ? `Deposer dans "${c.nom}" pour ${formatMoisLabel(selectedMonth)}\n(Reste libre du mois : ${formatMontant(libre)})\nMontant a deposer (€) :`
-        : `Retirer de "${c.nom}"\n(Cumule : ${formatMontant(c.montantDepose)} | Depose en ${formatMoisLabel(selectedMonth)} : ${formatMontant(depCeMois)})\nMontant a retirer (€) :`;
-      const s = prompt(msg);
-      if (s === null) return;
-      const val = toNum(s);
-      if (val <= 0) return alert('Montant invalide.');
-      const nouveauTotal = round2(toNum(c.montantDepose) + signe * val);
-      if (nouveauTotal < 0) return alert('Impossible de retirer plus que le montant depose.');
-      const nouveauMois = signe > 0
-        ? round2(depCeMois + val)
-        : round2(Math.max(0, depCeMois - val));
-      await safeWrite(() => refCagnottes.child(key).update({
-        montantDepose: nouveauTotal,
-        ['depotsParMois/' + selectedMonth]: nouveauMois
-      }));
-    };
+    function renderVariables() {
+      const list = S.depenses.filter(d => {
+        return inMonth(d.date, S.month) && BUCKET_BY_CAT[d.categorie];
+      }).sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')));
 
-    window.acheterCagnotte = async (key) => {
-      const c = cagnottes.find(item => item._firebaseKey === key);
-      if (!c) return;
-      const defPrix = (toNum(c.objectif) > 0 ? toNum(c.objectif) : toNum(c.montantDepose)) || 0;
-      const s = prompt(`Acheter "${c.nom}" ?\nDepose dans la cagnotte : ${formatMontant(c.montantDepose)}\nConfirmez le prix reel paye (€) :`, defPrix.toFixed(2));
-      if (s === null) return;
-      const val = toNum(s);
-      if (val <= 0) return alert('Montant invalide.');
-      const d = defaultDateForMonth();
-      await safeWrite(async () => {
-        const depRef = refDepenses.push();
-        await depRef.set({
-          description: c.nom,
-          montant: round2(val),
-          categorie: 'Cagnotte / Wish List',
-          bucket: 'cagnotte',
-          cagnotteKey: key,
-          date: d
-        });
-        await refCagnottes.child(key).update({
-          achete: true,
-          prixReel: round2(val),
-          dateAchat: d,
-          depenseKey: depRef.key
-        });
-      });
-    };
-
-    window.modifierCagnotte = (key) => {
-      const c = cagnottes.find(item => item._firebaseKey === key);
-      if (!c) return;
-      const depMois = getDepotCagnotteMois(c, selectedMonth);
-      ouvrirModal('Modifier la cagnotte', `
-        <div class="form-group"><label>Nom</label><input type="text" class="input" id="editCagNom" value="${escapeAttr(c.nom)}" /></div>
-        <div class="form-group">
-          <label>Type</label>
-          <select class="select" id="editCagType">
-            <option value="wishlist" ${c.type === 'wishlist' ? 'selected' : ''}>Wish List (Achat)</option>
-            <option value="epargne" ${c.type === 'epargne' ? 'selected' : ''}>Economies / Livret A</option>
-          </select>
+      const tbody = document.getElementById('variablesList');
+      if (list.length === 0) {
+        tbody.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🛒</div>Aucune dépense variable ce mois.</div>`;
+        return;
+      }
+      tbody.innerHTML = list.map(d => `
+        <div class="list-row">
+          <span class="badge" data-cat="${esc(d.categorie)}">${esc(d.categorie)}</span>
+          <span class="list-desc">${esc(d.description)}</span>
+          <span class="list-amount">${fmt(d.montant)}</span>
+          <div class="list-actions">
+            <button class="btn-icon danger" title="Supprimer" onclick="supprimerVariable('${d._key}')">×</button>
+          </div>
         </div>
-        <div class="form-group"><label>Objectif (€, 0 = libre)</label><input type="number" class="input" id="editCagObj" step="any" min="0" inputmode="decimal" value="${toNum(c.objectif)}" /></div>
-        <div class="form-group"><label>Total depose cumule (€)</label><input type="number" class="input" id="editCagDep" step="any" min="0" inputmode="decimal" value="${toNum(c.montantDepose)}" /></div>
-        <div class="form-group"><label>Dont depose en ${formatMoisLabel(selectedMonth)} (€)</label><input type="number" class="input" id="editCagDepMois" step="any" min="0" inputmode="decimal" value="${depMois}" /></div>
-      `, async () => {
-        const nom = document.getElementById('editCagNom').value.trim();
-        const type = document.getElementById('editCagType').value;
-        const objectif = toNum(document.getElementById('editCagObj').value);
-        const montantDepose = toNum(document.getElementById('editCagDep').value);
-        const depotMois = toNum(document.getElementById('editCagDepMois').value);
-        if (!nom || objectif < 0 || montantDepose < 0 || depotMois < 0) { alert('Valeurs invalides.'); return false; }
-        if (depotMois > montantDepose) { alert('Le depot du mois ne peut pas depasser le total cumule.'); return false; }
-        await safeWrite(() => refCagnottes.child(key).update({
-          nom,
-          type,
-          objectif: round2(objectif),
-          montantDepose: round2(montantDepose),
-          ['depotsParMois/' + selectedMonth]: round2(depotMois)
-        }));
-      });
-    };
-
-    window.supprimerCagnotte = async (key) => {
-      if (!confirm('Supprimer cette cagnotte ?')) return;
-      const c = cagnottes.find(item => item._firebaseKey === key);
-      await safeWrite(async () => {
-        const keysToDelete = new Set();
-        if (c && c.depenseKey) keysToDelete.add(c.depenseKey);
-        depenses.forEach(d => {
-          if (d.cagnotteKey === key) keysToDelete.add(d._firebaseKey);
-        });
-        for (const dk of keysToDelete) {
-          await refDepenses.child(dk).remove();
-        }
-        await refCagnottes.child(key).remove();
-      });
-    };
-
-    // Dettes (Global)
-    window.ajouterPret = async () => {
-      const motif = document.getElementById('pretMotif').value.trim();
-      const total = toNum(document.getElementById('pretMontant').value);
-      const remb = toNum(document.getElementById('pretRembourse').value);
-      if (!motif || total <= 0) return alert('Motif et montant total > 0 requis.');
-      if (remb < 0 || remb > total) return alert('Remboursement entre 0 et total.');
-      await safeWrite(async () => {
-        await refPrets.push({ motif, montantTotal: round2(total), montantRembourse: round2(remb) });
-        document.getElementById('pretMotif').value = '';
-        document.getElementById('pretMontant').value = '';
-        document.getElementById('pretRembourse').value = '0';
-      });
-    };
-    window.supprimerPret = async (key) => {
-      if (!confirm('Supprimer ce pret ?')) return;
-      await safeWrite(() => refPrets.child(key).remove());
-    };
-    window.modifierRemboursementPret = async (key) => {
-      const p = prets.find(item => item._firebaseKey === key);
-      if (!p) return;
-      const nv = prompt('Pret : ' + p.motif + '\nTotal : ' + formatMontant(p.montantTotal) + '\nNouveau rembourse :', toNum(p.montantRembourse).toFixed(2));
-      if (nv === null) return;
-      const val = toNum(nv);
-      if (val < 0 || val > toNum(p.montantTotal)) return alert('Valeur invalide.');
-      await safeWrite(() => refPrets.child(key).update({ montantRembourse: round2(val) }));
-    };
-
-    // Theme & Navigation
-    function applyTheme() {
-      document.body.setAttribute('data-theme', currentTheme);
-      document.getElementById('themeIcon').textContent = currentTheme === 'dark' ? '☽' : '☀';
-      document.getElementById('themeLabel').textContent = currentTheme === 'dark' ? 'Sombre' : 'Clair';
-      const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#0a0a0a' : '#f5f5f0');
+      `).join('');
     }
-    window.toggleTheme = async () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      if (user) await safeWrite(() => refTheme.set(currentTheme));
-    };
-    window.switchTab = (name) => {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('tab-panel--active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-btn--active'));
-      const cap = name.charAt(0).toUpperCase() + name.slice(1);
-      document.getElementById('panel' + cap).classList.add('tab-panel--active');
-      const activeBtn = document.getElementById('tabBtn' + cap);
-      activeBtn.classList.add('tab-btn--active');
-      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      updateAll();
+
+    window.ajouterVariable = async () => {
+      const cat = document.getElementById('varCat').value;
+      const desc = document.getElementById('varDesc').value.trim();
+      const montant = toNum(document.getElementById('varMontant').value);
+      if (!desc || montant <= 0) return toast('Description et montant > 0 requis');
+      try {
+        await refs.depenses.push({
+          description: desc,
+          montant: r2(montant),
+          categorie: cat,
+          bucket: BUCKET_BY_CAT[cat],
+          date: today()
+        });
+        document.getElementById('varDesc').value = '';
+        document.getElementById('varMontant').value = '';
+        toast('Dépense ajoutée');
+      } catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    // Export / Import
-    function stripKeys(arr) { return arr.map(({ _firebaseKey, ...rest }) => rest); }
-    window.exportToJSON = () => {
-      const data = {
-        revenus: stripKeys(revenus),
-        depenses: stripKeys(depenses),
-        depensesFixes: stripKeys(depensesFixes),
-        cagnottes: stripKeys(cagnottes),
-        inventaire: stripKeys(inventaire),
-        courses: stripKeys(courses),
-        prets: stripKeys(prets),
-        plafondsParMois,
-        exportDate: new Date().toISOString()
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'budget_backup_' + dateAujourdhui() + '.json';
-      a.click();
-      URL.revokeObjectURL(url);
+    window.supprimerVariable = async (key) => {
+      if (!confirm('Supprimer cette dépense ?')) return;
+      try { await refs.depenses.child(key).remove(); toast('Supprimée'); }
+      catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    window.importFromJSON = async (event) => {
-      if (!user) return;
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
+    // ============================================================
+    // DETTES
+    // ============================================================
+    function renderDettes() {
+      const tbody = document.getElementById('dettesList');
+      if (S.prets.length === 0) {
+        tbody.innerHTML = `<div class="empty-state"><div class="empty-state-icon">💳</div>Aucune dette enregistrée.</div>`;
+        return;
+      }
+      tbody.innerHTML = S.prets.map(p => {
+        const total = toNum(p.montantTotal);
+        const remb = toNum(p.montantRembourse);
+        const reste = r2(Math.max(0, total - remb));
+        const paid = remb >= total && total > 0;
+        const pct = total > 0 ? Math.round((remb/total)*100) : 0;
+        return `
+          <div class="dette-row ${paid ? 'paid' : ''}" style="${paid?'opacity:0.6':''}">
+            <input type="checkbox" class="dette-check" ${paid?'checked':''} onchange="toggleDettePayee('${p._key}', this.checked)" title="Marquer comme soldé" />
+            <div class="dette-body">
+              <div class="dette-motif" style="${paid?'text-decoration:line-through':''}">${esc(p.motif)}</div>
+              <div class="dette-amounts">
+                <span>Total <strong>${fmt(total)}</strong></span>
+                <span>Remboursé <strong>${fmt(remb)}</strong></span>
+                <span>Reste <strong>${fmt(reste)}</strong></span>
+              </div>
+              <div class="dette-progress"><div class="dette-progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="dette-actions">
+              <button class="btn-icon" title="Ajuster" onclick="ajusterDette('${p._key}')">✎</button>
+              <button class="btn-icon danger" title="Supprimer" onclick="supprimerDette('${p._key}')">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.ajouterDette = async () => {
+      const motif = document.getElementById('detteMotif').value.trim();
+      const total = toNum(document.getElementById('detteMontant').value);
+      const remb = toNum(document.getElementById('detteRemb').value);
+      if (!motif || total <= 0) return toast('Motif et montant > 0 requis');
+      if (remb < 0 || remb > total) return toast('Remboursement entre 0 et total');
+      try {
+        await refs.prets.push({ motif, montantTotal: r2(total), montantRembourse: r2(remb) });
+        document.getElementById('detteMotif').value = '';
+        document.getElementById('detteMontant').value = '';
+        document.getElementById('detteRemb').value = '0';
+        toast('Dette ajoutée');
+      } catch(e) { toast('Erreur: ' + e.message); }
+    };
+
+    window.toggleDettePayee = async (key, checked) => {
+      const p = S.prets.find(x => x._key === key);
+      if (!p) return;
+      const total = toNum(p.montantTotal);
+      if (checked) {
+        const s = prompt(`Marquer "${p.motif}" comme soldé ?\nMontant remboursé (€) :`, total.toFixed(2));
+        if (s === null) { renderDettes(); return; }
+        const val = toNum(s);
+        if (val < 0 || val > total) { toast('Montant invalide'); renderDettes(); return; }
+        try { await refs.prets.child(key).update({ montantRembourse: r2(val) }); }
+        catch(e) { toast('Erreur: ' + e.message); }
+      } else {
+        if (!confirm('Remettre le remboursement à 0 ?')) { renderDettes(); return; }
+        try { await refs.prets.child(key).update({ montantRembourse: 0 }); }
+        catch(e) { toast('Erreur: ' + e.message); }
+      }
+    };
+
+    window.ajusterDette = (key) => {
+      const p = S.prets.find(x => x._key === key);
+      if (!p) return;
+      openModal('Ajuster la dette', `
+        <div class="field">
+          <label>Motif</label>
+          <input type="text" id="editDetteMotif" value="${esc(p.motif)}" />
+        </div>
+        <div class="field">
+          <label>Montant total (€)</label>
+          <input type="number" id="editDetteTotal" value="${toNum(p.montantTotal)}" step="0.01" min="0" />
+        </div>
+        <div class="field">
+          <label>Montant remboursé (€)</label>
+          <input type="number" id="editDetteRemb" value="${toNum(p.montantRembourse)}" step="0.01" min="0" />
+        </div>
+      `, async () => {
+        const motif = document.getElementById('editDetteMotif').value.trim();
+        const total = toNum(document.getElementById('editDetteTotal').value);
+        const remb = toNum(document.getElementById('editDetteRemb').value);
+        if (!motif || total < 0 || remb < 0 || remb > total) { toast('Valeurs invalides'); return false; }
         try {
-          const data = JSON.parse(e.target.result);
-          if (!data.revenus || !data.depenses || !data.prets) return alert('Fichier JSON invalide.');
-          if (!confirm('Ceci va remplacer vos donnees actuelles. Continuer ?')) return;
-          await safeWrite(async () => {
-            const sets = [
-              [refRevenus, data.revenus],
-              [refDepenses, data.depenses],
-              [refFixes, data.depensesFixes],
-              [refCagnottes, data.cagnottes],
-              [refInventaire, data.inventaire],
-              [refCourses, data.courses],
-              [refPrets, data.prets]
-            ];
-            for (const [ref, arr] of sets) {
-              if (Array.isArray(arr)) {
-                await ref.set(null);
-                for (const item of arr) await ref.push(item);
-              }
-            }
-            if (data.plafondsParMois) {
-              await refPlafondsParMois.set(data.plafondsParMois);
-            } else if (data.plafonds) {
-              await refPlafondsParMois.child(selectedMonth).set(data.plafonds);
-            }
-          });
-          alert('Donnees importees avec succes !');
-        } catch (err) {
-          alert('Erreur de lecture : ' + err.message);
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
+          await refs.prets.child(key).update({ motif, montantTotal: r2(total), montantRembourse: r2(remb) });
+          toast('Dette modifiée');
+        } catch(e) { toast('Erreur: ' + e.message); return false; }
+      });
     };
 
-    window.exportToExcel = () => {
-      if (typeof XLSX === 'undefined') return alert('Librairie SheetJS manquante.');
-      const wb = XLSX.utils.book_new();
-      const totPret = prets.reduce((s, p) => s + toNum(p.montantTotal), 0);
-      const totRemb = prets.reduce((s, p) => s + toNum(p.montantRembourse), 0);
-      const resume = [
-        ['Espace Budget Personnel', formatMoisLabel(selectedMonth)],
-        ['Solde du mois', getSoldeMois(selectedMonth)],
-        ['Reste libre du mois', getResteLibreMois(selectedMonth)],
-        ['Revenus du mois', getTotalRevenusMois(selectedMonth)],
-        ['Depenses du mois', getTotalDepensesMois(selectedMonth)],
-        ['Fixes restants du mois', getFixesRestantsMois(selectedMonth)],
-        ['Plafond Vivres du mois', getPlafondMois('vivres', selectedMonth)],
-        ['Plafond Sorties du mois', getPlafondMois('sorties', selectedMonth)],
-        ['Depots cagnottes du mois', getTotalDepotsCagnottesMois(selectedMonth)],
-        ['Total Wish List (global)', getTotalWishListActif()],
-        ['Reste a financer Wish List (global)', getRestantAFinancerWishList()],
-        ['Reste libre si tout Wish List achete', getResteLibreSiToutWishAchete(selectedMonth)],
-        ['Dette restante (globale)', Math.max(0, round2(totPret - totRemb))]
-      ];
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resume), 'Resume');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(revenus)), 'Revenus');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(depensesFixes)), 'Depenses Fixes');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(depenses)), 'Depenses');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(cagnottes)), 'Cagnottes');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(inventaire)), 'Inventaire');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(courses)), 'Courses');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(prets)), 'Dettes');
-      XLSX.writeFile(wb, 'Espace_Budget_' + selectedMonth + '.xlsx');
+    window.supprimerDette = async (key) => {
+      if (!confirm('Supprimer cette dette ?')) return;
+      try { await refs.prets.child(key).remove(); toast('Dette supprimée'); }
+      catch(e) { toast('Erreur: ' + e.message); }
     };
 
-    // Init & raccourcis
+    // ============================================================
+    // INIT
+    // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('monthPicker').value = selectedMonth;
-      syncDateInputsToMonth();
+      const mp = document.getElementById('monthPicker');
+      if (mp) mp.value = S.month;
+      applyTheme();
       document.getElementById('loginPassword').addEventListener('keydown', e => {
         if (e.key === 'Enter') window.authentifier();
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') window.fermerModal();
+        if (e.key === 'Escape') closeModal();
       });
     });
   </script>
