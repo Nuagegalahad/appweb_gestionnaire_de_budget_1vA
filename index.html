@@ -3,75 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f6f5f0" id="metaThemeColor" />
+  <meta name="theme-color" content="#faf8f5" id="metaThemeColor" />
   <title>Mon Budget</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      /* Palette Microsoft Excel Soft + Papier chaud (inspiré Tiakaly) */
-      --bg: #f6f5f0;
+      /* Cahier comptable : papier ivoire, encre forêt & filets fins */
+      --bg: #faf8f5;
       --surface: #ffffff;
-      --surface-soft: #efede6;
-      --surface-hover: #f9f8f4;
-      --text: #1b241f;
-      --text-secondary: #5c6b62;
-      --text-muted: #839188;
-      --border: #e1ded4;
-      --border-strong: #cbc6b8;
+      --surface-soft: #f3efe8;
+      --surface-hover: #f8f6f1;
+      --text: #1c1f1d;
+      --text-secondary: #5c615d;
+      --text-muted: #8b8f8b;
+      --border: #e5dfd5;
+      --border-strong: #cfc7ba;
 
-      --excel: #217346;
-      --excel-hover: #185a36;
-      --excel-soft: #e7f3ec;
-      --excel-border: #b8dcc7;
+      --excel: #1b5e3a;
+      --excel-hover: #14472c;
+      --excel-soft: #edf4f0;
+      --excel-border: #c5dcd0;
 
-      --danger: #c63d3d;
-      --danger-soft: #fdecec;
-      --warn: #b86b11;
-      --warn-soft: #fef4e6;
-      --info: #1f64ad;
-      --info-soft: #eaf2fc;
+      --danger: #b53838;
+      --danger-soft: #faeded;
+      --warn: #9e5c14;
+      --warn-soft: #fbf3e8;
+      --info: #1e568f;
+      --info-soft: #edf3fa;
 
-      --shadow-xs: 0 1px 3px rgba(27, 36, 31, 0.04);
-      --shadow-sm: 0 4px 14px rgba(27, 36, 31, 0.05);
-      --shadow-md: 0 10px 28px rgba(27, 36, 31, 0.08);
-      --radius: 14px;
-      --radius-sm: 10px;
-      --radius-pill: 999px;
-      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
     }
 
     [data-theme="dark"] {
-      --bg: #111614;
-      --surface: #18201c;
-      --surface-soft: #202a25;
-      --surface-hover: #1e2823;
-      --text: #edf2ef;
-      --text-secondary: #98a89f;
-      --text-muted: #6c7c73;
-      --border: #28342e;
-      --border-strong: #37473f;
+      --bg: #131514;
+      --surface: #1a1d1b;
+      --surface-soft: #222624;
+      --surface-hover: #202422;
+      --text: #efece6;
+      --text-secondary: #9da29e;
+      --text-muted: #6e736f;
+      --border: #2c312e;
+      --border-strong: #3d4440;
 
-      --excel: #45a874;
-      --excel-hover: #56ba85;
-      --excel-soft: rgba(69, 168, 116, 0.14);
-      --excel-border: rgba(69, 168, 116, 0.34);
+      --excel: #52b07d;
+      --excel-hover: #65c290;
+      --excel-soft: rgba(82, 176, 125, 0.12);
+      --excel-border: rgba(82, 176, 125, 0.28);
 
-      --danger: #ef6b6b;
-      --danger-soft: rgba(239, 107, 107, 0.14);
-      --warn: #eab354;
-      --warn-soft: rgba(234, 179, 84, 0.14);
-      --info: #68a8f0;
-      --info-soft: rgba(104, 168, 240, 0.14);
-
-      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.25);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --danger: #e57373;
+      --danger-soft: rgba(229, 115, 115, 0.12);
+      --warn: #e0a452;
+      --warn-soft: rgba(224, 164, 82, 0.12);
+      --info: #73aae6;
+      --info-soft: rgba(115, 170, 230, 0.12);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -79,92 +72,82 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font);
+      font-family: var(--font-sans);
       line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
     }
     .num { font-variant-numeric: tabular-nums; }
 
     .app-container {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 1.35rem 1.1rem 3.5rem;
+      padding: 1.75rem 1.25rem 4rem;
       display: none;
     }
     .app-container--visible { display: block; }
 
     .error-banner {
       display: none;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       padding: 0.75rem 1rem;
       background: var(--danger-soft);
       color: var(--danger);
-      border: 1px solid var(--danger);
+      border-left: 3px solid var(--danger);
       border-radius: var(--radius-sm);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 500;
     }
     .error-banner--visible { display: block; }
 
-    /* HEADER */
+    /* EN-TÊTE ÉDITORIAL (SANS BOÎTE) */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.25rem;
-      margin-bottom: 1.25rem;
-      box-shadow: var(--shadow-xs);
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
     .header__brand {
       display: flex;
-      align-items: center;
-      gap: 0.85rem;
+      align-items: baseline;
+      gap: 1.1rem;
       flex-wrap: wrap;
     }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--excel);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      flex-shrink: 0;
+      display: none;
     }
     .header__title {
-      font-size: 1.2rem;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
     .month-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      background: var(--excel-soft);
-      border: 1px solid var(--excel-border);
-      color: var(--excel);
-      padding: 0.35rem 0.75rem;
-      border-radius: var(--radius-pill);
+      gap: 0.4rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
     }
     .month-pill input {
       background: transparent;
       border: none;
-      color: inherit;
+      color: var(--text);
       font-family: inherit;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       outline: none;
       cursor: pointer;
     }
@@ -182,37 +165,36 @@
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      min-width: 195px;
+      min-width: 200px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md);
-      padding: 0.35rem;
+      box-shadow: 0 8px 24px rgba(28, 31, 29, 0.09);
+      padding: 0.3rem;
       z-index: 60;
     }
-    .dropdown-menu--open { display: flex; flex-direction: column; gap: 0.2rem; }
+    .dropdown-menu--open { display: flex; flex-direction: column; gap: 0.15rem; }
     .dropdown-item {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
       width: 100%;
       text-align: left;
-      padding: 0.55rem 0.75rem;
+      padding: 0.5rem 0.75rem;
       border: none;
       background: transparent;
       color: var(--text);
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 500;
-      border-radius: 8px;
+      border-radius: 5px;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.12s ease;
     }
     .dropdown-item:hover { background: var(--surface-soft); }
     .dropdown-item--danger { color: var(--danger); }
     .dropdown-item--danger:hover { background: var(--danger-soft); }
 
-    /* BOUTONS */
+    /* BOUTONS SOBRES */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -220,23 +202,24 @@
       gap: 0.4rem;
       font-family: inherit;
       font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.56rem 1rem;
+      font-weight: 500;
+      padding: 0.52rem 0.95rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
       white-space: nowrap;
       user-select: none;
     }
-    .btn:hover { background: var(--surface-soft); border-color: var(--border-strong); }
-    .btn:active { transform: translateY(1px); }
+    .btn:hover { background: var(--surface-soft); }
+    .btn:active { opacity: 0.88; }
     .btn--excel {
       background: var(--excel);
       color: #ffffff;
       border-color: var(--excel);
+      font-weight: 600;
     }
     .btn--excel:hover {
       background: var(--excel-hover);
@@ -263,152 +246,140 @@
       color: #ffffff;
     }
     .btn--soft-danger {
-      background: var(--danger-soft);
+      background: transparent;
       color: var(--danger);
       border-color: transparent;
     }
     .btn--soft-danger:hover {
-      background: var(--danger);
-      color: #ffffff;
+      background: var(--danger-soft);
     }
     .btn--sm {
-      font-size: 0.78rem;
-      padding: 0.36rem 0.68rem;
-      border-radius: 8px;
+      font-size: 0.79rem;
+      padding: 0.34rem 0.65rem;
+      border-radius: 6px;
     }
     .btn--icon {
-      padding: 0.36rem 0.55rem;
-      min-width: 32px;
+      padding: 0.34rem 0.52rem;
+      min-width: 30px;
+      border-color: var(--border);
     }
 
-    /* TABLEAU DE BORD (4 VALEURS SIMPLIFIÉES) */
+    /* BANDEAU DE SYNTHÈSE UNIFIÉ (REMPLACE LES 4 CARTES SÉPARÉES) */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.9rem;
-      margin-bottom: 1.25rem;
-    }
-    .kpi-card {
+      grid-template-columns: 1.25fr 1fr 1fr 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-      box-shadow: var(--shadow-xs);
+      margin-bottom: 1.65rem;
+    }
+    .kpi-card {
+      padding: 1.1rem 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
+      border-right: 1px solid var(--border);
     }
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3.5px;
-      background: var(--excel);
-    }
-    .kpi-card--warn::before { background: #d9822b; }
-    .kpi-card--save::before { background: #1f64ad; }
-    .kpi-card--shop::before { background: #7b4fa3; }
+    .kpi-card:last-child { border-right: none; }
     .kpi-card__label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--text-secondary);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
     }
     .kpi-card__value {
-      font-size: 1.48rem;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text);
+    }
+    .kpi-card:first-child .kpi-card__value {
+      font-size: 1.8rem;
     }
     .kpi-card__value--neg { color: var(--danger); }
     .kpi-card__value--excel { color: var(--excel); }
 
-    /* BLOCS DES 4 ONGLETS SUR LA PAGE DE GARDE */
+    /* NAVIGATION PAR ONGLETS ÉPURÉS (REMPLACE LES 4 CARTES NUMÉROTÉES) */
     .nav-blocks {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.4rem;
-    }
-    .nav-block {
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.9rem 1rem;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      box-shadow: var(--shadow-xs);
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      font-family: inherit;
-      color: var(--text);
-    }
-    .nav-block:hover {
-      border-color: var(--excel-border);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
-    .nav-block--active {
-      background: var(--excel-soft);
-      border-color: var(--excel);
-      box-shadow: var(--shadow-sm);
-    }
-    .nav-block__top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.65rem;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .nav-block__num {
+    .nav-blocks::-webkit-scrollbar { display: none; }
+    .nav-block {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.7rem 1rem 0.75rem;
+      margin-bottom: -1px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--surface-soft);
+      gap: 0.6rem;
+      font-family: inherit;
       color: var(--text-secondary);
-      font-size: 0.75rem;
-      font-weight: 700;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
     }
-    .nav-block--active .nav-block__num {
-      background: var(--excel);
-      color: #ffffff;
+    .nav-block:hover { color: var(--text); }
+    .nav-block--active {
+      color: var(--text);
+      border-bottom-color: var(--excel);
     }
-    .nav-block__stat {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--excel);
+    .nav-block__top {
+      display: inline-flex;
+      align-items: center;
+      order: 2;
+    }
+    .nav-block__num,
+    .nav-block__desc {
+      display: none;
     }
     .nav-block__title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      margin-top: 0.15rem;
+      order: 1;
+      font-size: 0.94rem;
+      font-weight: 600;
     }
-    .nav-block__desc {
+    .nav-block__stat {
       font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.5rem;
+      border-radius: 5px;
+      background: var(--surface-soft);
       color: var(--text-secondary);
+    }
+    .nav-block--active .nav-block__stat {
+      background: var(--excel-soft);
+      color: var(--excel);
     }
 
     /* PANNEAUX D'ONGLETS */
-    .tab-panel { display: none; animation: fadeSlide 0.18s ease; }
+    .tab-panel { display: none; animation: fadeIn 0.16s ease; }
     .tab-panel--active { display: block; }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .card-block {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.2rem 1.25rem;
-      margin-bottom: 1.1rem;
-      box-shadow: var(--shadow-xs);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    /* Premier bloc (formulaire d'ajout) traité comme un bandeau de saisie sobre */
+    .tab-panel > .card-block:first-of-type {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      padding: 1.05rem 1.25rem;
     }
     .card-block__header {
       display: flex;
@@ -416,60 +387,50 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.65rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
     .card-block__title {
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
     .step-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--excel);
-      display: inline-block;
+      display: none;
     }
 
-    /* BANDEAUX RÉCAPITULATIFS */
+    /* BANDEAUX RÉCAPITULATIFS INTERNES */
     .summary-banner {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.1rem;
-    }
-    .summary-banner--3 { grid-template-columns: repeat(3, 1fr); }
-    .summary-pill {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.95rem 1.15rem;
-      box-shadow: var(--shadow-xs);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+    .summary-banner--3 { grid-template-columns: repeat(3, 1fr); }
+    .summary-pill {
+      padding: 0.95rem 1.2rem;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 0.75rem;
+      border-right: 1px solid var(--border);
     }
-    .summary-pill--excel {
-      background: var(--excel-soft);
-      border-color: var(--excel-border);
-    }
-    .summary-pill--warn {
-      background: var(--warn-soft);
-      border-color: rgba(217, 130, 43, 0.28);
-    }
+    .summary-pill:last-child { border-right: none; }
     .summary-pill__label {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--text-secondary);
     }
-    .summary-pill--excel .summary-pill__label { color: var(--excel); }
-    .summary-pill--warn .summary-pill__label { color: var(--warn); }
     .summary-pill__val {
+      font-family: var(--font-serif);
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 600;
+      color: var(--text);
     }
     .summary-pill--excel .summary-pill__val { color: var(--excel); }
     .summary-pill--warn .summary-pill__val { color: var(--warn); }
@@ -477,8 +438,8 @@
     /* FORMULAIRES */
     .form-grid {
       display: grid;
-      grid-template-columns: 200px 1fr 150px auto;
-      gap: 0.7rem;
+      grid-template-columns: 195px 1fr 145px auto;
+      gap: 0.75rem;
       align-items: end;
     }
     .form-grid--2 {
@@ -487,36 +448,32 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.32rem;
+      gap: 0.3rem;
     }
     .field label {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 500;
       color: var(--text-secondary);
     }
     .input, .select {
       width: 100%;
       font-family: inherit;
-      font-size: 0.9rem;
-      padding: 0.58rem 0.78rem;
+      font-size: 0.88rem;
+      padding: 0.52rem 0.75rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.14s ease;
     }
     .input:focus, .select:focus {
       border-color: var(--excel);
-      box-shadow: 0 0 0 3px var(--excel-soft);
-      background: var(--surface);
     }
 
-    /* TABLEAUX & LISTES */
+    /* TABLEAUX DE REGISTRE */
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
     }
     table {
       width: 100%;
@@ -524,25 +481,24 @@
       font-size: 0.88rem;
     }
     thead th {
-      background: var(--surface-soft);
       color: var(--text-secondary);
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 0.7rem 0.9rem;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 0.75rem;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-strong);
       white-space: nowrap;
     }
     tbody td {
-      padding: 0.78rem 0.9rem;
+      padding: 0.82rem 0.75rem;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--surface-hover); }
-    .row-paid { opacity: 0.58; }
+    .row-paid { opacity: 0.52; }
     .row-paid .strike-target { text-decoration: line-through; }
 
     .text-right { text-align: right; }
@@ -551,96 +507,91 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.38rem;
+      gap: 0.35rem;
       flex-wrap: wrap;
     }
     .empty-state {
       text-align: center;
-      padding: 1.75rem 1rem;
+      padding: 2rem 1rem;
       color: var(--text-muted);
       font-size: 0.86rem;
+      font-style: italic;
     }
 
-    /* PASTILLES DE CATÉGORIES COLORÉES */
+    /* ÉTIQUETTES DE CATÉGORIES DISCRÈTES (AVEC PASTILLE) */
     .cat-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-pill);
+      gap: 0.42rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 500;
       white-space: nowrap;
     }
-    /* Revenus */
-    .cat-salaire { background: #e3f5eb; color: #1b6e41; }
-    .cat-aide { background: #e6f0fc; color: #1c5da6; }
-    .cat-autre { background: #fef3dc; color: #9c610c; }
-    /* Dépenses fixes */
-    .cat-loyer { background: #ecebfe; color: #4839b5; }
-    .cat-tel { background: #e3f6f8; color: #0e6f7d; }
-    .cat-assurance { background: #e7effd; color: #1e4fa3; }
-    .cat-habillement { background: #fce8f2; color: #a82263; }
-    .cat-menage { background: #e4f7f2; color: #0f6e5c; }
-    .cat-nourriture { background: #e5f5e9; color: #1f6e39; }
-    .cat-urgence { background: #fdebe4; color: #b54316; }
-    /* Variables */
-    .cat-lt { background: #dff4e7; color: #166534; }
-    .cat-ct { background: #e2f1fc; color: #155e99; }
-    .cat-achats { background: #f3e8fd; color: #6f2da8; }
+    .cat-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .cat-salaire::before { background: #1b6e41; }
+    .cat-aide::before { background: #2667a8; }
+    .cat-autre::before { background: #a86b18; }
+    .cat-loyer::before { background: #5a4cb5; }
+    .cat-tel::before { background: #1a7a87; }
+    .cat-assurance::before { background: #2959a8; }
+    .cat-habillement::before { background: #a8326a; }
+    .cat-menage::before { background: #1c7866; }
+    .cat-nourriture::before { background: #277542; }
+    .cat-urgence::before { background: #b84c21; }
+    .cat-lt::before { background: #1b6e41; }
+    .cat-ct::before { background: #24689e; }
+    .cat-achats::before { background: #733ea3; }
 
-    [data-theme="dark"] .cat-salaire { background: rgba(69, 168, 116, 0.18); color: #6ed49c; }
-    [data-theme="dark"] .cat-aide { background: rgba(96, 165, 250, 0.18); color: #8cc2ff; }
-    [data-theme="dark"] .cat-autre { background: rgba(251, 191, 36, 0.18); color: #fcd36a; }
-    [data-theme="dark"] .cat-loyer { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
-    [data-theme="dark"] .cat-tel { background: rgba(34, 211, 238, 0.18); color: #67e8f9; }
-    [data-theme="dark"] .cat-assurance { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-    [data-theme="dark"] .cat-habillement { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; }
-    [data-theme="dark"] .cat-menage { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
-    [data-theme="dark"] .cat-nourriture { background: rgba(74, 222, 128, 0.18); color: #86efac; }
-    [data-theme="dark"] .cat-urgence { background: rgba(251, 146, 60, 0.2); color: #fdba74; }
-    [data-theme="dark"] .cat-lt { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
-    [data-theme="dark"] .cat-ct { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-    [data-theme="dark"] .cat-achats { background: rgba(192, 132, 252, 0.2); color: #d8b4fe; }
-
-    /* DOUBLE VALEUR ENVELOPPE (DÉPART / ACTUELLE) */
+    /* DOUBLE VALEUR ENVELOPPE */
     .dual-val {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.2rem;
+      gap: 0.18rem;
     }
     .dual-val__main {
-      font-weight: 800;
-      font-size: 0.94rem;
+      font-weight: 600;
+      font-size: 0.9rem;
       color: var(--excel);
     }
     .dual-val__main--low { color: var(--warn); }
     .dual-val__main--zero { color: var(--danger); }
     .dual-val__sub {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
     .mini-track {
-      width: 110px;
-      height: 5px;
+      width: 96px;
+      height: 3px;
       background: var(--surface-soft);
-      border-radius: 99px;
+      border-radius: 2px;
       overflow: hidden;
     }
     .mini-track__fill {
       height: 100%;
       background: var(--excel);
-      border-radius: 99px;
       transition: width 0.25s ease;
     }
 
-    /* BLOC SOLDE ONGLET 1 */
+    /* BLOC SOLDE ONGLET 1 (SANS DÉGRADÉ) */
     .solde-showcase {
-      background: linear-gradient(135deg, var(--excel-soft), var(--surface));
-      border: 1.5px solid var(--excel-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--excel);
       border-radius: var(--radius);
-      padding: 1.25rem 1.4rem;
+      padding: 1.15rem 1.35rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -648,18 +599,19 @@
       gap: 1rem;
     }
     .solde-showcase__title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--excel);
-      margin-bottom: 0.2rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.15rem;
     }
     .solde-showcase__formula {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-secondary);
     }
     .solde-showcase__amount {
-      font-size: 1.85rem;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--excel);
     }
@@ -669,24 +621,19 @@
     .debt-list {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
     }
     .debt-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      padding: 0.85rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      transition: all 0.15s ease;
+      padding: 0.85rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
     }
-    .debt-item:hover { border-color: var(--excel-border); background: var(--surface-hover); }
-    .debt-item--done {
-      background: var(--surface-soft);
-      opacity: 0.68;
-    }
+    .debt-item:last-child { border-bottom: none; }
+    .debt-item:hover { background: var(--surface-hover); }
+    .debt-item--done { opacity: 0.55; }
     .debt-check-label {
       display: flex;
       align-items: center;
@@ -696,16 +643,16 @@
       min-width: 0;
     }
     .debt-checkbox {
-      width: 21px;
-      height: 21px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--excel);
       cursor: pointer;
       flex-shrink: 0;
     }
     .debt-info { display: flex; flex-direction: column; min-width: 0; }
     .debt-motif {
-      font-weight: 700;
-      font-size: 0.94rem;
+      font-weight: 600;
+      font-size: 0.92rem;
       word-break: break-word;
     }
     .debt-item--done .debt-motif { text-decoration: line-through; }
@@ -713,10 +660,10 @@
     .debt-right {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       flex-shrink: 0;
     }
-    .debt-amount { font-weight: 800; font-size: 0.96rem; }
+    .debt-amount { font-weight: 600; font-size: 0.94rem; }
 
     /* LOGIN & MODALE */
     .overlay {
@@ -733,8 +680,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 22, 18, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(20, 23, 21, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -744,31 +690,32 @@
     .modal-backdrop--visible { display: flex; }
     .dialog-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 1.65rem;
+      padding: 1.75rem;
       width: 100%;
-      max-width: 420px;
-      box-shadow: var(--shadow-md);
+      max-width: 400px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
       max-height: 90vh;
       overflow-y: auto;
     }
     .dialog-card h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
       margin-bottom: 0.35rem;
     }
     .dialog-card p {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
     .dialog-card .field { margin-bottom: 0.9rem; }
     .dialog-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 0.55rem;
-      margin-top: 1.2rem;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
     }
     .login-error {
       color: var(--danger);
@@ -776,24 +723,22 @@
       margin-top: 0.75rem;
       display: none;
     }
-    .preset-row {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-top: 0.45rem;
-    }
 
     .footer {
       text-align: center;
-      margin-top: 2.2rem;
-      font-size: 0.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
     /* TABLETTE */
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-blocks { grid-template-columns: repeat(2, 1fr); }
+      .kpi-card:nth-child(2) { border-right: none; }
+      .kpi-card:nth-child(1),
+      .kpi-card:nth-child(2) { border-bottom: 1px solid var(--border); }
       .form-grid { grid-template-columns: 1fr 1fr; }
       .form-grid .field--submit { grid-column: 1 / -1; }
       .form-grid .field--submit .btn { width: 100%; }
@@ -801,24 +746,20 @@
 
     /* MOBILE */
     @media (max-width: 640px) {
-      .app-container { padding: 0.85rem 0.75rem 2.75rem; }
-      .header { padding: 0.85rem 0.95rem; }
-      .header__title { font-size: 1.08rem; }
-      .dashboard-grid { gap: 0.6rem; }
-      .kpi-card { padding: 0.82rem 0.85rem; }
-      .kpi-card__value { font-size: 1.2rem; }
-      .nav-blocks { gap: 0.6rem; }
-      .nav-block { padding: 0.75rem 0.8rem; }
-      .nav-block__title { font-size: 0.88rem; }
-      .nav-block__desc { display: none; }
-      .summary-banner, .summary-banner--3 { grid-template-columns: 1fr; gap: 0.6rem; }
+      .app-container { padding: 1.1rem 0.85rem 3rem; }
+      .header__title { font-size: 1.4rem; }
+      .kpi-card { padding: 0.85rem 0.95rem; }
+      .kpi-card__value,
+      .kpi-card:first-child .kpi-card__value { font-size: 1.25rem; }
+      .summary-banner, .summary-banner--3 { grid-template-columns: 1fr; }
+      .summary-pill { border-right: none; border-bottom: 1px solid var(--border); }
+      .summary-pill:last-child { border-bottom: none; }
       .form-grid, .form-grid--2 { grid-template-columns: 1fr; }
-      .input, .select { font-size: 16px; min-height: 44px; }
-      .btn { min-height: 40px; }
+      .input, .select { font-size: 16px; min-height: 42px; }
+      .btn { min-height: 38px; }
       .btn--sm { min-height: 34px; }
 
-      /* Tableaux en cartes sur mobile */
-      .table-wrap { border: none; }
+      /* Tableaux en fiches sur mobile */
       table.resp-table thead { display: none; }
       table.resp-table tbody {
         display: flex;
@@ -827,10 +768,10 @@
       }
       table.resp-table tbody tr {
         display: block;
-        background: var(--surface);
+        background: var(--bg);
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
-        padding: 0.55rem 0.85rem;
+        padding: 0.5rem 0.8rem;
       }
       table.resp-table tbody tr.empty-row {
         border: 1px dashed var(--border-strong);
@@ -845,12 +786,12 @@
         border-bottom: 1px solid var(--border);
         text-align: right;
       }
-      table.resp-table tbody td:last-child { border-bottom: none; padding-top: 0.55rem; }
+      table.resp-table tbody td:last-child { border-bottom: none; padding-top: 0.5rem; }
       table.resp-table tbody tr.empty-row td { justify-content: center; border: none; }
       table.resp-table td[data-label]::before {
         content: attr(data-label);
         font-size: 0.74rem;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--text-secondary);
         text-align: left;
         flex-shrink: 0;
@@ -865,11 +806,11 @@
   <!-- ÉCRAN DE CONNEXION -->
   <div class="overlay" id="loginScreen">
     <div class="dialog-card">
-      <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.85rem;">
+      <div style="margin-bottom:0.85rem;">
         <span class="brand-mark">€</span>
-        <h2 style="margin:0;">Mon Budget</h2>
+        <h2>Mon Budget</h2>
       </div>
-      <p>Connectez-vous pour accéder à votre espace personnel synchronisé.</p>
+      <p>Connectez-vous pour ouvrir votre cahier budgétaire.</p>
       <div class="field">
         <label>Adresse email</label>
         <input type="email" class="input" id="loginEmail" placeholder="votre@email.fr" autocomplete="username" />
@@ -878,7 +819,7 @@
         <label>Mot de passe</label>
         <input type="password" class="input" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
       </div>
-      <button class="btn btn--excel" style="width:100%;margin-top:0.35rem;" onclick="authentifier()">Se connecter</button>
+      <button class="btn btn--excel" style="width:100%;margin-top:0.35rem;" onclick="authentifier()">Ouvrir mon espace</button>
       <div class="login-error" id="loginError">Identifiants invalides.</div>
     </div>
   </div>
@@ -890,7 +831,7 @@
       <div id="editModalBody"></div>
       <div class="dialog-actions">
         <button class="btn" onclick="fermerModal()">Annuler</button>
-        <button class="btn btn--excel" onclick="sauvegarderModal()">Valider</button>
+        <button class="btn btn--excel" onclick="sauvegarderModal()">Enregistrer</button>
       </div>
     </div>
   </div>
@@ -914,7 +855,7 @@
           <span id="themeIcon">☾</span> <span id="themeLabel">Sombre</span>
         </button>
         <div class="dropdown">
-          <button class="btn btn--sm btn--soft-excel" onclick="toggleToolsDropdown(event)">Outils ▾</button>
+          <button class="btn btn--sm" onclick="toggleToolsDropdown(event)">Outils ▾</button>
           <div class="dropdown-menu" id="toolsMenu">
             <button class="dropdown-item" onclick="exportToExcel(); closeToolsDropdown();">Exporter en Excel (.xlsx)</button>
             <button class="dropdown-item" onclick="exportToJSON(); closeToolsDropdown();">Sauvegarde JSON</button>
@@ -926,7 +867,7 @@
       </div>
     </header>
 
-    <!-- TABLEAU DE BORD : 4 VALEURS SIMPLIFIÉES -->
+    <!-- BANDEAU DE SYNTHÈSE -->
     <section class="dashboard-grid" aria-label="Tableau de bord">
       <div class="kpi-card">
         <span class="kpi-card__label">Solde actuel</span>
@@ -946,7 +887,7 @@
       </div>
     </section>
 
-    <!-- PAGE DE GARDE : 1 BLOC PAR ONGLET (4 ONGLETS) -->
+    <!-- NAVIGATION PAR ONGLETS -->
     <nav class="nav-blocks" aria-label="Navigation des onglets">
       <button class="nav-block nav-block--active" id="navBlockRevenus" onclick="switchTab('revenus')">
         <div class="nav-block__top">
@@ -986,10 +927,9 @@
     </nav>
 
     <!-- ========================================================= -->
-    <!-- ONGLET 1 : REVENUS (3 BLOCS)                              -->
+    <!-- ONGLET 1 : REVENUS                                        -->
     <!-- ========================================================= -->
     <section class="tab-panel tab-panel--active" id="panelRevenus">
-      <!-- Bloc 1 : Création d'un revenu -->
       <div class="card-block">
         <div class="card-block__header">
           <h2 class="card-block__title"><span class="step-dot"></span> Ajouter un revenu</h2>
@@ -1017,7 +957,6 @@
         </div>
       </div>
 
-      <!-- Bloc 2 : Liste des revenus (Catégorie, Description, Valeur, Supprimer) -->
       <div class="card-block">
         <div class="card-block__header">
           <h2 class="card-block__title"><span class="step-dot"></span> Revenus du mois (<span class="lbl-mois">mois</span>)</h2>
@@ -1038,7 +977,6 @@
         </div>
       </div>
 
-      <!-- Bloc 3 : Le Solde -->
       <div class="solde-showcase">
         <div>
           <div class="solde-showcase__title">Solde actuel du mois (<span class="lbl-mois">mois</span>)</div>
@@ -1049,10 +987,9 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- ONGLET 2 : DÉPENSES FIXES (TOTAUX EN HAUT + CRÉATION + LISTE) -->
+    <!-- ONGLET 2 : DÉPENSES FIXES                                 -->
     <!-- ========================================================= -->
     <section class="tab-panel" id="panelFixes">
-      <!-- Bloc 3 placé tout en haut : Total & Reste à payer -->
       <div class="summary-banner">
         <div class="summary-pill summary-pill--excel">
           <span class="summary-pill__label">Total dépenses fixes</span>
@@ -1064,7 +1001,6 @@
         </div>
       </div>
 
-      <!-- Bloc 1 : Création classique -->
       <div class="card-block">
         <div class="card-block__header">
           <h2 class="card-block__title"><span class="step-dot"></span> Ajouter une dépense fixe</h2>
@@ -1096,7 +1032,6 @@
         </div>
       </div>
 
-      <!-- Bloc 2 : Liste des dépenses fixes -->
       <div class="card-block">
         <div class="card-block__header">
           <h2 class="card-block__title"><span class="step-dot"></span> Liste des dépenses fixes (<span class="lbl-mois">mois</span>)</h2>
@@ -1118,7 +1053,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- ONGLET 3 : VARIABLES (ÉCONOMIES & ACHATS DU MOIS)          -->
+    <!-- ONGLET 3 : VARIABLES                                      -->
     <!-- ========================================================= -->
     <section class="tab-panel" id="panelVariables">
       <div class="summary-banner summary-banner--3">
@@ -1184,7 +1119,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- ONGLET 4 : DETTES (LISTE À COCHER SIMPLIFIÉE)             -->
+    <!-- ONGLET 4 : DETTES                                         -->
     <!-- ========================================================= -->
     <section class="tab-panel" id="panelDettes">
       <div class="summary-banner">
@@ -1219,14 +1154,14 @@
 
       <div class="card-block">
         <div class="card-block__header">
-          <h2 class="card-block__title"><span class="step-dot"></span> Checklist des dettes</h2>
+          <h2 class="card-block__title"><span class="step-dot"></span> Suivi des dettes</h2>
           <span style="font-size:0.78rem;color:var(--text-secondary);" id="detteCountLabel">0 / 0 remboursés</span>
         </div>
         <div class="debt-list" id="debtChecklist"></div>
       </div>
     </section>
 
-    <footer class="footer">Mon Budget Personnel • Synchronisé en temps réel</footer>
+    <footer class="footer">Mon Budget — Cahier budgétaire personnel</footer>
   </div>
 
   <script>
@@ -1258,7 +1193,7 @@
     let listenersStarted = false;
     let modalSaveHandler = null;
 
-    // Références Firebase (préserve les chemins existants)
+    // Références Firebase
     const refRevenus = db.ref('revenus');
     const refFixes = db.ref('depensesFixes');
     const refVariables = db.ref('variables');
@@ -1352,7 +1287,7 @@
       if (ok !== false) window.fermerModal();
     };
 
-    // Helpers de normalisation (compatibilité ascendante avec données existantes)
+    // Helpers de normalisation
     function normalizeRevenuCat(cat) {
       const c = String(cat || '').toLowerCase();
       if (c.startsWith('salair')) return 'Salaire';
@@ -1425,13 +1360,9 @@
     function getTotalRevenusMois(ym) {
       return round2(getRevenusMois(ym).reduce((s, r) => s + toNum(r.montant), 0));
     }
-
-    // Total des dépenses fixes prévues pour le mois
     function getTotalFixesPrevus(ym) {
       return round2(depensesFixes.reduce((s, f) => s + getFixeDepart(f), 0));
     }
-
-    // Reste à payer des dépenses fixes du mois
     function getFixesImpayesMois(ym) {
       return round2(depensesFixes.reduce((s, f) => {
         if (isFixePaye(f, ym)) return s;
@@ -1442,8 +1373,6 @@
         return s + getFixeDepart(f);
       }, 0));
     }
-
-    // Dépenses fixes déjà sorties du compte bancaire ce mois
     function getFixesDeduitesSoldeMois(ym) {
       return round2(depensesFixes.reduce((s, f) => {
         const cat = inferFixeCategorie(f);
@@ -1455,8 +1384,6 @@
         return s + (isFixePaye(f, ym) ? depart : 0);
       }, 0));
     }
-
-    // Variables & Épargne
     function getTotalEcoLongTerme() {
       return round2(
         variables
@@ -1478,10 +1405,6 @@
           .reduce((s, v) => s + Math.max(0, getVarActuel(v)), 0)
       );
     }
-
-    // Sorties variables du mois impactant le solde bancaire :
-    // - Économies mises de côté ce mois (long terme + court terme)
-    // - Achats du mois réellement consommés (valeurDepart - valeurActuelle)
     function getVariablesDeduitesSoldeMois(ym) {
       return round2(
         variables
@@ -1494,7 +1417,6 @@
           }, 0)
       );
     }
-
     function getSoldeActuelMois(ym) {
       return round2(
         getTotalRevenusMois(ym) -
@@ -1588,7 +1510,6 @@
       const ecoLT = getTotalEcoLongTerme();
       const dispoAchats = getDispoAchatsMois(selectedMonth);
 
-      // 4 KPI du tableau de bord
       const soldeEl = document.getElementById('kpiSolde');
       soldeEl.textContent = formatMontant(solde);
       soldeEl.classList.toggle('kpi-card__value--neg', solde < 0);
@@ -1598,7 +1519,6 @@
       document.getElementById('kpiEcoLT').textContent = formatMontant(ecoLT);
       document.getElementById('kpiDispoAchats').textContent = formatMontant(dispoAchats);
 
-      // Stats sur les 4 blocs d'onglets
       document.getElementById('navStatRevenus').textContent = formatMontant(totRev);
       document.getElementById('navStatFixes').textContent = formatMontant(fixesImpayes) + ' dû';
       document.getElementById('navStatVariables').textContent = formatMontant(dispoAchats) + ' dispo';
@@ -1607,7 +1527,6 @@
       const nbPayees = prets.filter(p => toNum(p.montantTotal) > 0 && toNum(p.montantRembourse) >= toNum(p.montantTotal)).length;
       document.getElementById('navStatDettes').textContent = nbPayees + '/' + nbDettes;
 
-      // Bloc 3 de l'onglet 1 (Le Solde)
       const revSoldeEl = document.getElementById('revSoldeVal');
       revSoldeEl.textContent = formatMontant(solde);
       revSoldeEl.classList.toggle('solde-showcase__amount--neg', solde < 0);
@@ -1677,8 +1596,8 @@
           const lowCls = actuel <= 0 ? 'dual-val__main--zero' : (pct <= 25 ? 'dual-val__main--low' : '');
           valHtml = `
             <div class="dual-val">
-              <span class="dual-val__main ${lowCls} num">Actuel : ${formatMontant(actuel)}</span>
-              <span class="dual-val__sub num">Départ : ${formatMontant(depart)}</span>
+              <span class="dual-val__main ${lowCls} num">Reste : ${formatMontant(actuel)}</span>
+              <span class="dual-val__sub num">Prévu : ${formatMontant(depart)}</span>
               <div class="mini-track"><div class="mini-track__fill" style="width:${pct}%;"></div></div>
             </div>
           `;
@@ -1694,7 +1613,7 @@
             <td data-label="Actions" class="actions-cell">
               ${enveloppe && !paye ? `<button class="btn btn--sm btn--soft-warn" onclick="deduireEnveloppeFixe('${f._firebaseKey}')">− Déduire</button>` : ''}
               <button class="btn btn--sm ${paye ? 'btn--excel' : 'btn--soft-excel'}" onclick="basculerPayeFixe('${f._firebaseKey}')">
-                ${paye ? '✓ Payé' : 'Payé'}
+                ${paye ? 'Payé' : 'Marquer payé'}
               </button>
               <button class="btn btn--sm btn--icon" title="Modifier" onclick="modifierDepenseFixe('${f._firebaseKey}')">✎</button>
               <button class="btn btn--sm btn--icon btn--soft-danger" title="Supprimer" onclick="supprimerDepenseFixe('${f._firebaseKey}')">×</button>
@@ -2047,7 +1966,7 @@
       await safeWrite(() => refVariables.child(key).remove());
     };
 
-    // === ACTIONS ONGLET 4 : DETTES (COMPATIBLE FIREBASE `prets`) ===
+    // === ACTIONS ONGLET 4 : DETTES ===
     window.ajouterPret = async () => {
       const motif = document.getElementById('pretMotif').value.trim();
       const total = toNum(document.getElementById('pretMontant').value);
@@ -2136,7 +2055,7 @@
       document.getElementById('themeIcon').textContent = currentTheme === 'dark' ? '☀' : '☾';
       document.getElementById('themeLabel').textContent = currentTheme === 'dark' ? 'Clair' : 'Sombre';
       const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#111614' : '#f6f5f0');
+      if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#131514' : '#faf8f5');
     }
 
     window.toggleTheme = async () => {
