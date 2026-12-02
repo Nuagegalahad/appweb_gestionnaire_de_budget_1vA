@@ -872,8 +872,8 @@
         <span class="kpi-card__value num" id="kpiEcoLT">0,00 €</span>
       </div>
       <div class="kpi-card kpi-card--shop">
-        <span class="kpi-card__label">Dispo achats</span>
-        <span class="kpi-card__value num" id="kpiDispoAchats">0,00 €</span>
+        <span class="kpi-card__label">Dispo variables</span>
+        <span class="kpi-card__value num" id="kpiDispoVariables">0,00 €</span>
       </div>
     </section>
 
@@ -1498,7 +1498,9 @@
       const solde = getSoldeActuelMois(selectedMonth);
       const fixesImpayes = getFixesImpayesMois(selectedMonth);
       const ecoLT = getTotalEcoLongTerme();
-      const dispoAchats = getDispoAchatsMois(selectedMonth);
+      
+      // Nouveau calcul demandé : Solde - Dépenses fixes impayées
+      const dispoVariables = round2(solde - fixesImpayes);
 
       const soldeEl = document.getElementById('kpiSolde');
       soldeEl.textContent = formatMontant(solde);
@@ -1507,11 +1509,16 @@
 
       document.getElementById('kpiFixesImpayes').textContent = formatMontant(fixesImpayes);
       document.getElementById('kpiEcoLT').textContent = formatMontant(ecoLT);
-      document.getElementById('kpiDispoAchats').textContent = formatMontant(dispoAchats);
+      
+      const dispoVarEl = document.getElementById('kpiDispoVariables');
+      dispoVarEl.textContent = formatMontant(dispoVariables);
+      dispoVarEl.classList.toggle('kpi-card__value--neg', dispoVariables < 0);
 
       document.getElementById('navStatRevenus').textContent = formatMontant(totRev);
       document.getElementById('navStatFixes').textContent = formatMontant(fixesImpayes) + ' dû';
-      document.getElementById('navStatVariables').textContent = formatMontant(dispoAchats) + ' dispo';
+      
+      // Mise à jour du texte dans l'onglet pour refléter le nouveau KPI
+      document.getElementById('navStatVariables').textContent = formatMontant(dispoVariables) + ' dispo';
 
       const nbDettes = prets.length;
       const nbPayees = prets.filter(p => toNum(p.montantTotal) > 0 && toNum(p.montantRembourse) >= toNum(p.montantTotal)).length;
@@ -2114,7 +2121,7 @@
         ['Solde actuel', getSoldeActuelMois(selectedMonth)],
         ['Fixes impayés', getFixesImpayesMois(selectedMonth)],
         ['Économies LT', getTotalEcoLongTerme()],
-        ['Dispo achats', getDispoAchatsMois(selectedMonth)]
+        ['Dispo variables', round2(getSoldeActuelMois(selectedMonth) - getFixesImpayesMois(selectedMonth))]
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resume), 'Résumé');
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stripKeys(revenus)), 'Revenus');
