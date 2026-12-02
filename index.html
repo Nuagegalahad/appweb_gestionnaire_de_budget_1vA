@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#faf8f5" id="metaThemeColor" />
   <title>Mon Budget</title>
+  
+  <!-- Importation de la police Monospace (Roboto Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -36,7 +42,9 @@
 
       --radius: 9px;
       --radius-sm: 6px;
-      --font: Verdana, Geneva, Tahoma, sans-serif;
+      
+      /* Modification pour la police Monospace */
+      --font: 'Roboto Mono', 'Courier New', Courier, monospace;
     }
 
     [data-theme="dark"] {
@@ -64,7 +72,7 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { font-size: 14px; scroll-behavior: smooth; }
+    html { font-size: 13.5px; scroll-behavior: smooth; } /* Ajusté pour la largeur du monospace */
     body {
       background: var(--bg);
       color: var(--text);
